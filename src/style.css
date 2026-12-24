@@ -37,11 +37,11 @@
 *{box-sizing:border-box}
 html,body{background-color:#000;color:#fff;color-scheme:only dark}
 :root{--ink:#fff;--muted:#bcbcbc;--mono:ui-monospace,Consolas,monospace;--headline:#e0e0e0;--heading:"Inter Variable",Inter,"Segoe UI",system-ui,sans-serif}
-body{margin:auto;max-width:1800px;padding:var(--space-8) var(--space-16) var(--space-48);display:grid;grid-template-columns:26.8% 1fr;color:var(--ink);font:400 14px/1.43 "Inter Variable",Inter,Arial,sans-serif;letter-spacing:-.025em}
+body{margin:auto;max-width:1800px;padding:var(--space-16) var(--space-16) var(--space-48);display:grid;grid-template-columns:26.8% 1fr;color:var(--ink);font:400 14px/1.43 "Inter Variable",Inter,Arial,sans-serif;letter-spacing:-.025em}
 a,button{color:inherit;text-underline-offset:2px}
 .skip,.sr{position:absolute;left:-9999px}
 .skip:focus{left:var(--space-8);background:#000;z-index:5}
-aside{position:sticky;top:var(--space-8);align-self:start;width:min(86%,278px)}
+aside{position:sticky;top:var(--space-16);align-self:start;width:min(86%,278px)}
 .brand{display:inline-flex;align-items:center;gap:var(--space-8);font:12px var(--mono);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;height:28px;margin-bottom:var(--space-16)}
 .brand b{width:10px;height:10px;background:currentColor}
 p{margin:0 0 var(--space-16);text-wrap:pretty}
@@ -70,12 +70,12 @@ a:hover{text-decoration:underline}
   header{margin-bottom:var(--space-16)}
 }
 @media(max-width:699px){
-  body{display:block;padding:var(--space-8) var(--space-16) var(--space-32)}
+  body{display:block;padding:var(--space-16) var(--space-16) var(--space-32)}
   header{margin:0}
   aside{position:static;width:100%;margin-bottom:var(--space-32)}
   aside p{max-width:42ch;margin-bottom:var(--space-16)}
   .brand{margin-bottom:var(--space-16)}
-  .connect{position:absolute;top:var(--space-8);right:var(--space-16)}
+  .connect{position:absolute;top:var(--space-16);right:var(--space-16)}
 
 }
 
