@@ -1,0 +1,13 @@
+---
+import 'iconoir/css/iconoir.css';
+import '@fontsource-variable/inter';
+import {homepage} from '../homepage.mjs';
+import css from '../style.css?raw';
+import js from '../navigation.js?raw';
+const html = homepage(false,css,js);
+const head = html.split('<head>')[1].split('</head>')[0];
+const body = html.split('<body id="top">')[1].split('</body>')[0];
+---
+<!doctype html>
+<html lang="en"><head><Fragment set:html={head}/></head>
+<body id="top"><Fragment set:html={body}/></body></html>
