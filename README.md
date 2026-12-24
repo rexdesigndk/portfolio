@@ -1,8 +1,7 @@
 # Portfolio
 GitHub Pages publishes the static homepage from main. The workflow renders src/homepage.mjs, src/style.css and src/navigation.js using Node 22. No dependency installation or custom domain is required.
 
-## First deployment
-Create an empty GitHub repository. Push main, then open Settings > Pages and choose GitHub Actions under Source. Run Publish portfolio from Actions if the first push ran before Pages was enabled. The successful deployment shows the live address.
+[View the portfolio](https://rexdesigndk.github.io/portfolio/)
 
 ## Editing
 Edit src/homepage.mjs for content and src/style.css for styles. Run node standalone.mjs to preview dist/index.html. Commit and push to main to publish. Only dist goes to Pages. The Astro entry is for optional local development.
