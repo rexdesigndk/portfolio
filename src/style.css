@@ -70,12 +70,12 @@ a:hover{text-decoration:underline}
   header{margin-bottom:var(--space-16)}
 }
 @media(max-width:699px){
-  body{display:block;padding:var(--space-16) var(--space-16) var(--space-32)}
+  body{display:block;--mobile-gutter:var(--space-24);padding:var(--space-16) var(--mobile-gutter) var(--space-32)}
   header{margin:0}
   aside{position:static;width:100%;margin-bottom:var(--space-32)}
   aside p{max-width:42ch;margin-bottom:var(--space-16)}
   .brand{margin-bottom:var(--space-16)}
-  .connect{position:absolute;top:var(--space-16);right:var(--space-16)}
+  .connect{position:absolute;top:var(--space-16);right:var(--mobile-gutter)}
 
 }
 
