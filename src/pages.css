@@ -1,5 +1,6 @@
 .links,.legal,.choice div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .links{margin:0;gap:var(--space-8)}
+@media(max-width:699px){.links{margin-inline-start:calc(-1 * var(--space-8))}.links a:first-child{padding-inline-start:var(--space-8)}}
 .links a,.legal a,.settings{display:inline-flex;align-items:center;min-height:44px}
 .links a{min-width:44px;justify-content:center;padding-inline:var(--space-16);border-radius:6px;background:transparent;color:var(--grey-400);text-decoration:none}
 @media(hover:hover){.links a:hover{background:var(--grey-800);color:var(--grey-25)}}
