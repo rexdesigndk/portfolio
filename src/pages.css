@@ -1,0 +1,20 @@
+.links,.legal,.choice div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.links{margin-top:16px}
+.links a,.legal a,.settings{display:inline-flex;align-items:center;min-height:44px}
+.links a{text-decoration:none;color:#aaa}
+.links a[aria-current],.links a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
+.legal{color:#bbb;font-size:13px}
+.settings{background:none;color:inherit;padding:0;border:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
+.story{max-width:660px;color:#ccc;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.story h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1.1;margin:0 0 24px;color:var(--headline)}
+.story .lead{font-size:clamp(18px,2vw,22px);line-height:1.45}
+.story h2{margin:40px 0 12px;border-top:1px solid #333;padding-top:16px}
+.story a,.story button{color:white}
+.choice{position:fixed;z-index:10;bottom:16px;right:16px;max-height:75vh;overflow:auto;width:min(400px,calc(100% - 32px));padding:20px;border-radius:12px;background:#191919;border:1px solid #454545;box-shadow:0 8px 36px #0006}
+.choice p{color:#ccc;margin:8px 0 16px}
+.choice div{gap:8px}
+.choice button{flex:1;min-height:44px;border-radius:6px;border:1px solid #666;background:#252525;color:white;font:inherit;cursor:pointer}
+.choice button:hover{background:#393939}
+body:has(.choice:not([hidden])){padding-bottom:calc(var(--banner-height,300px) + 32px)}
+@media(max-width:699px){.choice{left:24px;width:calc(100% - 48px)}.story{margin-top:24px}.role{display:none}.links{margin-top:8px}}
+@media(max-height:700px){aside{position:static}}
