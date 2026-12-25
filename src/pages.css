@@ -2,7 +2,7 @@
 .links{margin:0;gap:var(--space-8)}
 .links a,.legal a,.settings{display:inline-flex;align-items:center;min-height:44px}
 .links a{min-width:44px;justify-content:center;padding-inline:var(--space-16);border-radius:6px;background:transparent;color:var(--grey-400);text-decoration:none}
-.links a:hover{background:var(--grey-800);color:var(--grey-25)}
+@media(hover:hover){.links a:hover{background:var(--grey-800);color:var(--grey-25)}}
 .links a[aria-current]{color:var(--grey-25)}
 .links a:active{background:var(--grey-700)}
 .links a:focus-visible{outline:2px solid var(--grey-100);outline-offset:2px}
