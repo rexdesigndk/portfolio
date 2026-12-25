@@ -83,8 +83,8 @@ a:hover{text-decoration:underline}
   header{margin-bottom:var(--space-24)}
 }
 @media(max-width:699px){
-  body{display:block;--mobile-gutter:var(--space-24);padding:var(--space-16) var(--mobile-gutter) var(--space-32)}
-  header{margin-bottom:var(--space-8)}
+  body{display:block;--mobile-gutter:var(--space-16);padding:var(--space-16) var(--mobile-gutter) var(--space-32)}
+  header{margin-bottom:var(--space-32)}
   aside{position:static;width:100%;margin-bottom:var(--space-16)}
   aside p{max-width:42ch;margin-bottom:var(--space-16)}
   .brand{margin-bottom:var(--space-24)}
