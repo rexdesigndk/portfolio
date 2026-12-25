@@ -1,5 +1,5 @@
 (()=>{
- const id='';
+ const id='G-4WSYNDEQ7Z';
  const key='rex-portfolio-v1-'+(id||'preview');
  const ttl=180*86400;
  const banner=document.querySelector('.choice');
