@@ -11,7 +11,16 @@ for(const page of ['index','about','privacy']){
 const home=page==='index';
 let html=base.replace('href="#top"','href="./"').replace('</aside>',`
 <div class="legal"><a href="./privacy.html">Privacy policy</a><button class="settings">Cookie settings</button></div></aside>`);
-if(!home){
+if(page!=='privacy'){
+ const about=page==='about';
+ if(about)html=html.replace(/<title>.*?<\/title>/,'<title>About me | Jesper Rex</title>');
+ html=html.replace(/<\/header>([^]*?)<\/main>/,(_,work)=>`</header>
+ <div class="panels" aria-live="polite">
+ <div class="panel" ${about?'hidden':''}>${work}</div>
+ <div class="panel" ${about?'':'hidden'}><div class="story"><h2 class="about-title">About me</h2>${read('about.html')}</div></div>
+ </div></main>`);
+ html=html.replace('</body>','<script>'+read('switch.js')+'</script></body>');
+}else{
  const title=page==='about'?'About me':'Privacy policy';
  html=html.replace(/<title>.*?<\/title>/,'<title>'+title+' | Jesper Rex</title>').replace(/<h1>.*?<\/h1>/,'<p class="role">Senior Product Designer</p>').replace(/<\/header>[^]*?<\/main>/,'</header><div class="story"><h1>'+title+'</h1>'+read(page+'.html')+'</div></main>').replace(read('navigation.js'),'');
 }

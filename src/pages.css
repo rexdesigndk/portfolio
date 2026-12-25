@@ -6,7 +6,7 @@
 .legal{color:#bbb;font-size:13px}
 .settings{background:none;color:inherit;padding:0;border:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
 .story{max-width:660px;color:#ccc;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
-.story h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1.1;margin:0 0 24px;color:var(--headline)}
+.story h1,.story .about-title{border:0;padding:0;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1.1;margin:0 0 24px;color:var(--headline)}
 .story .lead{font-size:clamp(18px,2vw,22px);line-height:1.45}
 .story h2{margin:40px 0 12px;border-top:1px solid #333;padding-top:16px}
 .story a,.story button{color:white}
@@ -16,7 +16,7 @@
 .choice button{flex:1;min-height:44px;border-radius:6px;border:1px solid #666;background:#252525;color:white;font:inherit;cursor:pointer}
 .choice button:hover{background:#393939}
 body:has(.choice:not([hidden])){padding-bottom:calc(var(--banner-height,300px) + 32px)}
-@media(max-width:699px){.choice{left:24px;width:calc(100% - 48px)}.story{margin-top:24px}.role{display:none}}
+@media(max-width:699px){.choice{left:24px;width:calc(100% - 48px)}.role{display:none}}
 @media(max-height:700px){aside{position:static}}
 
 footer{display:none}
@@ -30,3 +30,10 @@ footer{display:none}
  footer{display:block;margin-top:32px;border-top:1px solid #343434;padding-top:8px}
  footer .legal{justify-content:space-between;row-gap:0}
 }
+
+html{scrollbar-gutter:stable}
+.panels{position:relative;overflow:clip;display:flow-root}
+.panel{display:flow-root}
+.panel[hidden]{display:none}
+.panel.leaving{position:absolute;inset:0 0 auto;pointer-events:none}
+.story h2.about-title{margin:0 0 24px;border:0;padding:0}
