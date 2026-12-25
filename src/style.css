@@ -113,3 +113,23 @@ aside p{font-size:14px;color:var(--grey-200)}aside p a{color:var(--grey-25)}
 
 .connect svg{width:12px;height:12px}
 @media(max-width:360px){.connect{padding-inline:8px;gap:4px}.brand{gap:4px;font-size:11px}}
+
+a.connect, a.connect:hover, a.connect:focus, a.connect:active {
+  text-decoration:none;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+@media (hover:hover) {
+  a.connect:hover {background:var(--grey-100)}
+  a.connect:hover svg {transform:translate(2px,-2px)}
+}
+a.connect:focus-visible {outline:2px solid var(--grey-100);outline-offset:4px}
+a.connect:active {background:var(--grey-300)}
+@media (prefers-reduced-motion:no-preference) {
+  a.connect {transition:background-color 150ms ease, transform 100ms ease}
+  a.connect svg {transition:transform 150ms ease}
+  a.connect:active {transform:scale(.97)}
+}
+@media (prefers-reduced-motion:reduce) {
+  a.connect:hover svg {transform:none}
+}
