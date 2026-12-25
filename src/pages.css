@@ -18,3 +18,15 @@
 body:has(.choice:not([hidden])){padding-bottom:calc(var(--banner-height,300px) + 32px)}
 @media(max-width:699px){.choice{left:24px;width:calc(100% - 48px)}.story{margin-top:24px}.role{display:none}.links{margin-top:8px}}
 @media(max-height:700px){aside{position:static}}
+
+footer{display:none}
+@media(min-width:700px){
+ aside{display:flex;flex-direction:column;min-height:calc(100dvh - 32px)}
+ aside .legal{margin-top:auto;padding-top:16px;row-gap:0}
+ aside .brand{align-self:flex-start}
+}
+@media(max-width:699px){
+ aside .legal{display:none}
+ footer{display:block;margin-top:32px;border-top:1px solid #343434;padding-top:8px}
+ footer .legal{justify-content:space-between;row-gap:0}
+}

@@ -17,5 +17,7 @@ if(!home){
  html=html.replace(/<title>.*?<\/title>/,'<title>'+title+' | Jesper Rex</title>').replace(/<h1>.*?<\/h1>/,'<p class="role">Senior Product Designer</p>').replace(/<\/header>[^]*?<\/main>/,'</header><div class="story"><h1>'+title+'</h1>'+read(page+'.html')+'</div></main>').replace(read('navigation.js'),'');
 }
 html=html.replace('href="./'+(home?'':page+'.html')+'">'+(home?'Work':page==='about'?'About me':'Privacy policy'), 'aria-current="page" $&');
+const footer=html.match(/<div class="legal">.*?<\/div>/)[0];
+html=html.replace('</main>','</main><footer>'+footer+'</footer>');
 writeFileSync('dist/'+page+'.html',html.replace('</body>',banner+'<script>'+read('consent.js')+'</script></body>'));
 }
