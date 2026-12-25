@@ -1,5 +1,5 @@
 .links,.legal,.choice div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.links{margin-top:16px}
+.links{margin:0}
 .links a,.legal a,.settings{display:inline-flex;align-items:center;min-height:44px}
 .links a{text-decoration:none;color:#aaa}
 .links a[aria-current],.links a:hover{color:white;text-decoration:underline;text-underline-offset:5px}
@@ -16,7 +16,7 @@
 .choice button{flex:1;min-height:44px;border-radius:6px;border:1px solid #666;background:#252525;color:white;font:inherit;cursor:pointer}
 .choice button:hover{background:#393939}
 body:has(.choice:not([hidden])){padding-bottom:calc(var(--banner-height,300px) + 32px)}
-@media(max-width:699px){.choice{left:24px;width:calc(100% - 48px)}.story{margin-top:24px}.role{display:none}.links{margin-top:8px}}
+@media(max-width:699px){.choice{left:24px;width:calc(100% - 48px)}.story{margin-top:24px}.role{display:none}}
 @media(max-height:700px){aside{position:static}}
 
 footer{display:none}

@@ -9,8 +9,7 @@ const banner=`<section class="choice" hidden aria-labelledby="cookie-title">
 <div><button id="reject">Reject</button><button id="accept">Accept</button></div></section>`;
 for(const page of ['index','about','privacy']){
 const home=page==='index';
-let html=base.replace('href="#top"','href="./"').replace('</aside>',`<nav class="links" aria-label="Portfolio">
-<a href="./">Work</a><a href="./about.html">About me</a></nav>
+let html=base.replace('href="#top"','href="./"').replace('</aside>',`
 <div class="legal"><a href="./privacy.html">Privacy policy</a><button class="settings">Cookie settings</button></div></aside>`);
 if(!home){
  const title=page==='about'?'About me':'Privacy policy';

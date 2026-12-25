@@ -13,10 +13,3 @@ new ResizeObserver(layout).observe(document.body);
 addEventListener('resize',layout);
 document.fonts.ready.then(layout);
 layout();
-function checkIcons(){
- document.querySelectorAll('.social i').forEach(i=>{
-  if(getComputedStyle(i,'::before').content!=='none')i.classList.add('loaded');
- });
-}
-checkIcons();
-addEventListener('load',checkIcons);
