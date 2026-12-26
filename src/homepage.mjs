@@ -1,4 +1,4 @@
-const projects = [
+export const projects = [
   ['Continia PartnerZone','Redesigned a partner portal','Platforms','230% more daily active users. Onboarding completion up 22%.','continia'],
   ['Scankab','Redesigned project ordering','Platforms','One dashboard for orders of any size.','scankab'],
   ['Egeskov','Designed a mobile ticket flow','Web','Visitors can choose a date and book tickets.','egeskov'],
@@ -7,7 +7,7 @@ const projects = [
   ['MasterQMS','Redesigned a compliance dashboard','Platforms','Complaints and costs in one view.'],
 ];
 const num = n=>String(n).padStart(2,'0');
-export function homepage(standalone=false,css,js){
+export function homepage(standalone=false,css,js,links={}){
  const count=num(projects.length);
  const mail='mailto:jesperex@gmail.com';
  return `<!doctype html>
@@ -50,7 +50,6 @@ ${standalone?'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 <dl class="facts">
 <div><dt>Location</dt><dd>Odense, Denmark</dd></div>
 <div><dt>Experience</dt><dd>8 years</dd></div>
-<div><dt>Email</dt><dd><a href="mailto:jesperex@gmail.com">jesperex@gmail.com</a></dd></div>
 </dl>
 </aside>
 <main id="work">
@@ -65,7 +64,7 @@ ${!cover ? `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>` 
  `<button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}">
  <video muted loop playsinline preload="none" poster="./covers/${cover}.webp" src="./covers/${cover}.mp4" width="960" height="644" aria-hidden="true"></video>
  <span aria-hidden="true"></span></button>`}
-<h2>${title}</h2><p class="meta">${outcome}</p>
+<h2>${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title} <span aria-hidden="true">↗</span></a>` : title}</h2><p class="meta">${outcome}</p>
 </article>`).join('')}
 </div>
 </main>

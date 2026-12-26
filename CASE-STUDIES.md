@@ -1,0 +1,16 @@
+# Case studies
+
+Run node standalone.mjs to build dist. Preview the local example at preview-continia.html. This noindex URL is public and unlinked. Keep sensitive content out of the repo.
+
+## Storyblok
+In an EU space create a cases folder. Create a case_study content type with title (text), summary (textarea) and body (bloks). Allow these nestable components in body.
+
+- narrative uses heading (text) and text (textarea).
+- media uses asset (single image or MP4 asset), alt (text) and caption (optional text).
+- pair uses items (bloks, exactly two media blocks).
+- split uses the narrative and media fields together.
+- results uses value, label, second_value and second_label (text).
+
+Use the exact project name from src/homepage.mjs as the story name. Use lowercase hyphenated slugs. See src/continia.json for a local example. Replace local asset paths with Storyblok assets in the CMS.
+
+The build reads published stories only when STORYBLOK_TOKEN is provided to the Node process. Pass a public delivery token through the build environment. Do not commit credentials. Rebuild to publish changes. Live visual editing and publish webhooks are not configured.

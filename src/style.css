@@ -113,7 +113,7 @@ aside p{font-size:14px;color:var(--grey-200)}aside p a{color:var(--grey-25)}
 .facts dd{margin:0;overflow-wrap:anywhere}
 .facts a{text-decoration:none}
 .facts a:hover{text-decoration:underline}
-@media(min-width:700px) and (max-width:950px){.facts{font-size:12px}.facts div:last-child{display:grid}}
+@media(min-width:700px) and (max-width:950px){.facts{font-size:12px}}
 @media(max-width:699px){.facts{margin-top:var(--space-16)}}
 
 
@@ -139,3 +139,19 @@ a.connect:active {background:var(--grey-300)}
 @media (prefers-reduced-motion:reduce) {
   a.connect:hover svg {transform:none}
 }
+
+.read-case{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-block:-10px;text-decoration:none}
+.read-case:hover{text-decoration:underline}
+.case{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-64);overflow-wrap:anywhere}
+.case h1{font:600 clamp(28px,3vw,48px)/1.1 var(--heading);letter-spacing:-.04em;margin:0;text-wrap:balance}
+.case h2{font-size:20px;letter-spacing:-.025em}
+.case p{font-size:16px;line-height:1.55;color:var(--grey-200);max-width:60ch;margin:0;white-space:pre-line}
+.case figure{margin:0}
+.case :is(img,video){display:block;width:100%;height:auto;border-radius:6px}
+.case .label,.case figcaption{font-size:13px;color:var(--grey-300)}
+.case figcaption{margin-top:8px}
+.case .label{margin-bottom:16px}
+.case .stat{border-top:1px solid var(--grey-700);padding-top:16px}
+.stat strong{display:block;font:600 clamp(32px,4vw,56px)/1.12 var(--heading);letter-spacing:-.04em;margin-bottom:8px}
+.case .back{display:flex;align-items:center;min-height:44px;justify-self:start}
+@media(max-width:699px){.case{gap:32px}.case .pair{row-gap:24px}}

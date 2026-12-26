@@ -1,0 +1,39 @@
+{
+  "name": "Continia PartnerZone",
+  "slug": "continia-partnerzone",
+  "content": {
+    "component": "case_study",
+    "title": "Redesigning a partner portal",
+    "summary": "At Ecreo, I led the design of Continia’s partner portal, from onboarding to licence management.",
+    "body": [
+      {
+        "component": "media",
+        "asset": "./covers/continia.webp",
+        "alt": "Continia partner portal screens"
+      },
+      {
+        "component": "results",
+        "value": "+230%",
+        "label": "Daily active users rose from 200 to 660 after launch.",
+        "second_value": "+22%",
+        "second_label": "Increase in onboarding completion."
+      },
+      {
+        "component": "narrative",
+        "heading": "Who used the portal?",
+        "text": "I interviewed people in sales, marketing, consulting and management. Each role came to the portal for different tasks, from finding marketing materials to managing customer licences."
+      },
+      {
+        "component": "narrative",
+        "heading": "Managing licences",
+        "text": "I designed the licence manager so partners could check a customer’s access, licence status, quantity and renewal date in one table."
+      },
+      {
+        "component": "media",
+        "asset": "./covers/continia.mp4",
+        "alt": "Continia design and portal walkthrough",
+        "caption": "A look at the visual identity and portal screens."
+      }
+    ]
+  }
+}
