@@ -1,9 +1,10 @@
 const projects = [
-  ['Continia PartnerZone','Redesigned a partner portal','Platforms','230% more daily active users. Onboarding completion up 22%.'],
+  ['Continia PartnerZone','Redesigned a partner portal','Platforms','230% more daily active users. Onboarding completion up 22%.','continia'],
+  ['Scankab','Redesigned project ordering','Platforms','One dashboard for orders of any size.','scankab'],
+  ['Egeskov','Designed a mobile ticket flow','Web','Visitors can choose a date and book tickets.','egeskov'],
+  ['Elektro Isola','Designed a pipe configurator','Tools','Customers specify pipe requirements step by step.','elektro'],
   ['Continia Price Calculator','Designed a pricing calculator','Tools','Partners can compare licence costs.'],
-  ['Scankab','Redesigned project ordering','Platforms','One dashboard for orders of any size.'],
   ['MasterQMS','Redesigned a compliance dashboard','Platforms','Complaints and costs in one view.'],
-  ['Elektro Isola','Designed a pipe configurator','Tools','Customers specify pipe requirements step by step.']
 ];
 const num = n=>String(n).padStart(2,'0');
 export function homepage(standalone=false,css,js){
@@ -57,9 +58,13 @@ ${standalone?'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 <a href="./">Work</a><a href="./about.html">About me</a></nav><a class="connect" href="${mail}">Connect with me <svg aria-hidden="true" viewBox="0 0 1024 1024" fill="currentColor"><path transform="translate(0 938.667) scale(1 -1)" d="M51.008-85.333l-51.008 51.008 962.406 962.406 51.008-51.008zM1024 240.923h-72.18v625.564h-625.564v72.18h697.744z"/></svg></a></header>
 <h2 class="sr">Selected work</h2>
 <div class="projects grid-4 gap-16" style="--row-gap:var(--space-24)">
-${projects.map(([name,title,category,outcome],i)=>`
+${projects.map(([name,title,category,outcome,cover],i)=>`
 <article class="span-2 tablet-full" id="case-${i+1}" tabindex="-1">
-<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>
+${!cover ? `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>` :
+ cover==='elektro' ? '<img class="preview" src="./covers/elektro.webp" alt="Pipe configurator on a tablet" width="2048" height="1474" loading="lazy">' :
+ `<button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}">
+ <video muted loop playsinline preload="none" poster="./covers/${cover}.webp" src="./covers/${cover}.mp4" width="960" height="644" aria-hidden="true"></video>
+ <span aria-hidden="true"></span></button>`}
 <h2>${title}</h2><p class="meta">${outcome}</p>
 </article>`).join('')}
 </div>

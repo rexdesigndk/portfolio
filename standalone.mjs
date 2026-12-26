@@ -1,7 +1,8 @@
-import {readFileSync,writeFileSync,mkdirSync} from "node:fs";
+import {cpSync,readFileSync,writeFileSync,mkdirSync} from "node:fs";
 import {homepage} from "./src/homepage.mjs";
 const read=file=>readFileSync('src/'+file,'utf8');
 mkdirSync('dist',{recursive:true});
+cpSync('covers','dist/covers',{recursive:true});
 const base=homepage(true,read('style.css')+read('pages.css'),read('navigation.js'));
 const banner=`<section class="choice" hidden aria-labelledby="cookie-title">
 <h2 id="cookie-title" tabindex="-1">Analytics cookies</h2>
