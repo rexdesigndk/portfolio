@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: 22
       - run: node standalone.mjs
+        env:
+          STORYBLOK_TOKEN: ${{ secrets.STORYBLOK_TOKEN }}
       - run: test -s dist/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
