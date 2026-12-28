@@ -1,0 +1,94 @@
+name: Import Continia draft
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: storyblok-continia-import
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Create missing blocks, upload portfolio media and import draft
+        env:
+          STORYBLOK_MANAGEMENT_TOKEN: ${{ secrets.STORYBLOK_MANAGEMENT_TOKEN }}
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs'
+          import {randomUUID} from 'node:crypto'
+          const token=process.env.STORYBLOK_MANAGEMENT_TOKEN?.trim()
+          if(!token) throw Error('Missing STORYBLOK_MANAGEMENT_TOKEN')
+          const source=JSON.parse(readFileSync('src/continia.json','utf8'))
+          const base='https://mapi.storyblok.com/v1/spaces/297525135507248/'
+          async function api(path,data){
+            await new Promise(resolve=>setTimeout(resolve,400))
+            const method=data?'POST':'GET'
+            const r=await fetch(base+path,{method,redirect:'error',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify(data)})
+            if(!r.ok) throw Error(method+' '+path+' returned '+r.status)
+            return r.json()
+          }
+          const text={type:'text'}, area={type:'textarea'}, asset={type:'asset',filetypes:['images','videos']}
+          const blocks=(...names)=>({type:'bloks',restrict_components:true,component_whitelist:names})
+          const media={asset:{...asset,required:true},alt:text,caption:text}
+          const schemas={
+            narrative:{heading:text,text:area},
+            media,
+            pair:{items:{...blocks('media'),minimum:2,maximum:2,required:true}},
+            split:{heading:text,text:area,...media},
+            results:{value:text,label:text,second_value:text,second_label:text},
+            case_study:{title:{...text,required:true},summary:area,body:{...blocks('narrative','media','pair','split','results'),minimum:1,required:true},cover:asset,category:text,outcome:text,order:{type:'number'}}
+          }
+          const {components}=await api('components?per_page=100')
+          const {stories}=await api('stories?starts_with=cases&per_page=100')
+          const folder=stories.find(s=>s.full_slug.replace(/\/$/,'')==='cases')
+          if(folder&&!folder.is_folder) throw Error('Cases path is already occupied')
+          const existing=stories.find(s=>s.full_slug==='cases/'+source.slug)
+          if(existing){console.log('Existing Continia story left unchanged');process.exit(0)}
+          for(const c of components){
+            if(!Object.hasOwn(schemas,c.name))continue
+            if(!!c.is_root!==(c.name==='case_study')||Object.entries(schemas[c.name]).some(([key,f])=>c.schema[key]?.type!==f.type))
+              throw Error('Check existing component: '+c.name)
+          }
+          for(const [name,schema] of Object.entries(schemas)){
+            if(components.some(c=>c.name===name))continue
+            await api('components',{component:{name,schema,is_root:name==='case_study',is_nestable:name!=='case_study'}})
+            console.log('Created',name)
+          }
+          const parent=folder||(await api('stories',{story:{name:'Cases',slug:'cases',is_folder:true,parent_id:0}})).story
+          async function upload(block){
+            const filename=block.asset.split('/').pop()
+            if(!['continia.webp','continia.mp4'].includes(filename))throw Error('Unexpected media')
+            const name='portfolio-'+filename
+            const {assets}=await api('assets?search='+name)
+            let file=assets.find(a=>a.filename?.endsWith('/'+name)&&!a.is_private)
+            if(!file){
+              const signed=await api('assets',{filename:name})
+              const form=new FormData()
+              for(const [k,v] of Object.entries(signed.fields))form.append(k,v)
+              form.append('file',new Blob([readFileSync('covers/'+filename)],{type:filename.endsWith('mp4')?'video/mp4':'image/webp'}),name)
+              const result=await fetch(signed.post_url,{method:'POST',body:form})
+              if(!result.ok)throw Error('Upload failed: '+result.status)
+              const finished=await api('assets/'+signed.id+'/finish_upload')
+              file=finished.asset||finished
+              file={id:signed.id,filename:file.filename||signed.pretty_url}
+            }
+            if(!file.filename?.includes('.storyblok.com/'))throw Error('Check uploaded asset '+name)
+            return {id:file.id,fieldtype:'asset',filename:file.filename,alt:block.alt,name:''}
+          }
+          const content=source.content
+          for(const b of content.body){
+            b._uid=randomUUID()
+            if(b.component==='media')b.asset=await upload(b)
+          }
+          Object.assign(content,{_uid:randomUUID(),cover:content.body[0].asset,category:'Platforms',order:1,outcome:'230% more daily active users. Onboarding completion up 22%.'})
+          const {story}=await api('stories',{story:{name:source.name,slug:source.slug,parent_id:parent.id,content}})
+          const check=await api('stories/'+story.id)
+          if(check.story.published_at||check.story.content.body.length!==content.body.length)throw Error('Review imported story')
+          console.log('Verified Continia draft with five blocks')
+          JS
