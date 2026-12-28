@@ -9,7 +9,7 @@ permissions:
 concurrency: storyblok-continia-import
 jobs:
   import:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Run authorized Continia draft import 1')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Run authorized Continia draft import 2')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -30,10 +30,16 @@ jobs:
           if(!token) throw Error('Missing STORYBLOK_MANAGEMENT_TOKEN')
           const source=JSON.parse(readFileSync('src/continia.json','utf8'))
           const base='https://mapi.storyblok.com/v1/spaces/297525135507248/'
-          async function api(path,data){
-            await new Promise(resolve=>setTimeout(resolve,400))
+          async function api(path,data,attempt=0){
+            await new Promise(resolve=>setTimeout(resolve,1400))
             const method=data?'POST':'GET'
             const r=await fetch(base+path,{method,redirect:'error',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify(data)})
+            if(r.status===429 && attempt<4){
+              const seconds=Math.max(10*2**attempt,Number(r.headers.get('retry-after'))||0)
+              console.log('Rate limited, waiting',seconds)
+              await new Promise(resolve=>setTimeout(resolve,seconds*1000))
+              return api(path,data,attempt+1)
+            }
             if(!r.ok) throw Error(method+' '+path+' returned '+r.status)
             return r.json()
           }
