@@ -9,7 +9,7 @@ permissions:
 concurrency: storyblok-continia-import
 jobs:
   import:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Run authorized Continia draft import 2')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Run authorized Continia draft import 3')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -34,7 +34,7 @@ jobs:
             await new Promise(resolve=>setTimeout(resolve,1400))
             const method=data?'POST':'GET'
             const r=await fetch(base+path,{method,redirect:'error',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify(data)})
-            if(r.status===429 && attempt<4){
+            if(r.status===429 && attempt<1){
               const seconds=Math.max(10*2**attempt,Number(r.headers.get('retry-after'))||0)
               console.log('Rate limited, waiting',seconds)
               await new Promise(resolve=>setTimeout(resolve,seconds*1000))
@@ -78,7 +78,13 @@ jobs:
             const {assets}=await api('assets?search='+name)
             let file=assets.find(a=>a.filename?.endsWith('/'+name)&&!a.is_private)
             if(!file){
-              const signed=await api('assets',{filename:name})
+              let signed
+              try { signed=await api('assets',{filename:name}) }
+              catch(error){
+                if(error.message!=='POST assets returned 429')throw error
+                console.log('Retained repository media',filename)
+                return {id:null,fieldtype:'asset',filename:block.asset,alt:block.alt,name:''}
+              }
               const form=new FormData()
               for(const [k,v] of Object.entries(signed.fields))form.append(k,v)
               form.append('file',new Blob([readFileSync('covers/'+filename)],{type:filename.endsWith('mp4')?'video/mp4':'image/webp'}),name)
@@ -99,6 +105,10 @@ jobs:
           Object.assign(content,{_uid:randomUUID(),cover:content.body[0].asset,category:'Platforms',order:1,outcome:'230% more daily active users. Onboarding completion up 22%.'})
           const {story}=await api('stories',{story:{name:source.name,slug:source.slug,parent_id:parent.id,content}})
           const check=await api('stories/'+story.id)
+          for(const b of check.story.content.body)if(b.component==='media'){
+            if(!b.asset?.filename)throw Error('Missing media path')
+            console.log('Verified media',b.asset.filename.startsWith('./')?'repository':'Storyblok')
+          }
           if(check.story.published_at||check.story.content.body.length!==content.body.length)throw Error('Review imported story')
           console.log('Verified Continia draft with five blocks')
           JS
