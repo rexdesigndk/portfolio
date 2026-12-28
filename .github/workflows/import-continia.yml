@@ -1,15 +1,11 @@
 name: Import Continia draft
-on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [.github/workflows/import-continia.yml]
+on: workflow_dispatch
 permissions:
   contents: read
 concurrency: storyblok-continia-import
 jobs:
   import:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Run authorized Continia draft import 3')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
