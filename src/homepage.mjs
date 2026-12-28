@@ -57,12 +57,14 @@ ${standalone?'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 <a href="./">Work</a><a href="./about.html">About me</a></nav><a class="connect" href="${mail}">Connect with me <svg aria-hidden="true" viewBox="0 0 1024 1024" fill="currentColor"><path transform="translate(0 938.667) scale(1 -1)" d="M51.008-85.333l-51.008 51.008 962.406 962.406 51.008-51.008zM1024 240.923h-72.18v625.564h-625.564v72.18h697.744z"/></svg></a></header>
 <h2 class="sr">Selected work</h2>
 <div class="projects grid-4 gap-16" style="--row-gap:var(--space-24)">
-${projects.map(([name,title,category,outcome,cover],i)=>`
+${projects.map(([name,title,category,outcome,cover,asset],i)=>`
 <article class="span-2 tablet-full" id="case-${i+1}" tabindex="-1">
-${!cover ? `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>` :
+${asset && /\.mp4($|\?)/i.test(asset) ? `<video class="preview" controls muted playsinline preload="metadata" src="${asset}" aria-label="${name}"></video>` :
+ asset && (!cover||cover==='elektro') ? `<img class="preview" src="${asset}" alt="${name}" loading="lazy">` :
+ !cover ? `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>` :
  cover==='elektro' ? '<img class="preview" src="./covers/elektro.webp" alt="Pipe configurator on a tablet" width="2048" height="1474" loading="lazy">' :
  `<button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}">
- <video muted loop playsinline preload="none" poster="./covers/${cover}.webp" src="./covers/${cover}.mp4" width="960" height="644" aria-hidden="true"></video>
+ <video muted loop playsinline preload="none" poster="${asset||`./covers/${cover}.webp`}" src="./covers/${cover}.mp4" width="960" height="644" aria-hidden="true"></video>
  <span aria-hidden="true"></span></button>`}
 <h2>${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title} <span aria-hidden="true">↗</span></a>` : title}</h2><p class="meta">${outcome}</p>
 </article>`).join('')}

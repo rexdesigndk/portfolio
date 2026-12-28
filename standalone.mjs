@@ -6,13 +6,27 @@ mkdirSync('dist',{recursive:true});
 cpSync('covers','dist/covers',{recursive:true});
 const cases=new Map();
 const links=Object.create(null);
-for(const story of await publishedCases(process.env.STORYBLOK_TOKEN)){
-  if(!projects.some(([name])=>name===story.name) || !/^[a-z0-9-]+$/.test(story.slug)) throw Error('Check story name and slug');
+const published=await publishedCases(process.env.STORYBLOK_TOKEN)
+const escapeText=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const rankings=new Map()
+for(const story of published){
+  if(!/^[a-z0-9-]+$/.test(story.slug)) throw Error('Invalid slug')
+  const c=story.content
+  const name=escapeText(story.name)
+  let card=projects.find(p=>p[0]===name)
+  if(!card){card=[name];projects.push(card)}
+  card[1]=escapeText(c.title)
+  card[2]=escapeText(c.category||card[2]||'')
+  card[3]=escapeText(c.outcome||card[3]||c.summary||'')
+  const cover=c.cover?.filename
+  if(/^https:\/\/[\w.-]+\.storyblok\.com\/[^\s]+$/i.test(cover))card[5]=escapeText(cover)
+  rankings.set(card,Number(c.order)||Infinity)
   const page='work-'+story.slug;
-  if(cases.has(page)||links[story.name])throw Error('Duplicate case');
-  links[story.name]=page;
+  if(cases.has(page)||links[name])throw Error('Duplicate case');
+  links[name]=page;
   cases.set(page,renderCase(story));
 }
+projects.sort((a,b)=>(rankings.get(a)??Infinity)-(rankings.get(b)??Infinity))
 if(!links['Continia PartnerZone'])cases.set('preview-continia',renderCase(JSON.parse(read('continia.json'))));
 const base=homepage(true,read('style.css')+read('pages.css'),read('navigation.js'),links);
 const banner=`<section class="choice" hidden aria-labelledby="cookie-title">
@@ -46,5 +60,16 @@ if(cases.has(page)){
 html=html.replace('href="./'+(home?'':page+'.html')+'">'+(home?'Work':page==='about'?'About me':'Privacy policy'), 'aria-current="page" $&');
 const footer=html.match(/<div class="legal">.*?<\/div>/)[0];
 html=html.replace('</main>','</main><footer>'+footer+'</footer>');
-writeFileSync('dist/'+page+'.html',html.replace('</body>',banner+'<script>'+read('consent.js')+'</script></body>'));
+html=html.replace('</body>',banner+'<script>'+read('consent.js')+'</script></body>')
+writeFileSync('dist/'+page+'.html',html)
+const slug=page==='preview-continia'?'continia-partnerzone':page.slice(5)
+if(page==='index'||page==='about'||cases.has(page)){
+  const dir=cases.has(page)?'cases/'+slug:home?'home':'about'
+  mkdirSync('dist/'+dir,{recursive:true})
+  const alias=html.replace('<head>','<head><base href="'+(cases.has(page)?'../../':'../')+'">')
+  writeFileSync('dist/'+dir+'/index.html',alias.replace('</body>',cases.has(page)?'<script type="module" src="./editor.mjs"></script></body>':'</body>'))
 }
+}
+writeFileSync('dist/case-renderer.mjs',read('cases.mjs').split('export async function publishedCases')[0])
+cpSync('src/editor.mjs','dist/editor.mjs')
+writeFileSync('dist/cases.json',JSON.stringify(published.map(s=>[s.slug,s.published_at]).sort()))
