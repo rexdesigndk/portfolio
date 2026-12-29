@@ -42,3 +42,6 @@ html{scrollbar-gutter:stable}
 .panel[hidden]{display:none}
 .panel.leaving{position:absolute;inset:0 0 auto;pointer-events:none}
 .story h2.about-title{margin:0 0 24px;border:0;padding:0}
+
+.legal .facts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;flex-basis:100%;margin:0;padding:10px 0;border-bottom:1px solid var(--grey-700);color:var(--grey-100)}
+footer .legal .facts{border-top:0;padding-top:2px}
