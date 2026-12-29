@@ -10,9 +10,9 @@
 @media(prefers-reduced-motion:no-preference){.links a{transition:background-color .15s,color .15s}}
 .legal{color:var(--grey-300);font-size:13px}
 .settings{background:none;color:inherit;padding:0;border:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
-.story{max-width:660px;color:var(--grey-200);font-size:16px;line-height:1.6;overflow-wrap:anywhere}
-.story h1,.story .about-title{border:0;padding:0;font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;line-height:1.1;margin:0 0 24px;color:var(--headline)}
-.story .lead{font-size:clamp(18px,2vw,22px);line-height:1.45}
+.story{max-width:660px;color:var(--grey-200);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.story h1,.story .about-title{border:0;padding:0;font-size:clamp(26px,3.5vw,42px);letter-spacing:-.04em;line-height:1.1;margin:0 0 24px;color:var(--headline)}
+.story .lead{font-size:clamp(17px,1.8vw,20px);line-height:1.45}
 .story :is(h2,h3){margin:40px 0 12px;border-top:1px solid var(--grey-700);padding-top:16px}
 .story a,.story button{color:var(--grey-25)}
 .choice{grid-column:1/-1;margin:24px 0 0 auto;width:min(100%,520px);padding:20px;border-radius:12px;background:var(--grey-900);border:1px solid var(--grey-600);box-shadow:0 8px 36px color-mix(in srgb,var(--grey-950) 40%,transparent)}
