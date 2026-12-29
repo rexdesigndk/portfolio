@@ -15,7 +15,7 @@ for(const story of published){
   const name=escapeText(story.name)
   let card=projects.find(p=>p[0]===name)
   if(!card){card=[name];projects.push(card)}
-  card[1]=escapeText(c.title)
+  card[1]=card[1]||escapeText(c.title)
   card[2]=escapeText(c.category||card[2]||'')
   card[3]=escapeText(c.outcome||card[3]||c.summary||'')
   const cover=c.cover?.filename

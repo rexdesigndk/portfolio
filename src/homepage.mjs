@@ -1,10 +1,10 @@
 export const projects = [
-  ['Continia PartnerZone','Redesigned a partner portal','Platforms','230% more daily active users. Onboarding completion up 22%.','continia'],
-  ['Scankab','Redesigned project ordering','Platforms','One dashboard for orders of any size.','scankab'],
-  ['Egeskov','Designed a mobile ticket flow','Web','Visitors can choose a date and book tickets.','egeskov'],
-  ['Elektro Isola','Designed a pipe configurator','Tools','Customers specify pipe requirements step by step.','elektro'],
-  ['Continia Price Calculator','Designed a pricing calculator','Tools','Partners can compare licence costs.'],
-  ['MasterQMS','Redesigned a compliance dashboard','Platforms','Complaints and costs in one view.'],
+  ['Continia PartnerZone','I redesigned a partner portal to help new partners finish onboarding','Platforms','Onboarding completion rose 22% and daily active users grew from 200 to 660.','continia'],
+  ['Scankab','I redesigned project ordering for customers managing orders of different sizes','Platforms','Scankab customers can track all their orders in one dashboard.','scankab'],
+  ['Egeskov','I designed a mobile checkout for visitors buying tickets for a specific date','Web','Egeskov visitors choose their visit date before selecting tickets.','egeskov'],
+  ['Elektro Isola','I designed a pipe configurator to help customers specify complex orders','Tools','The configurator guides Elektro Isola customers through each requirement.','elektro'],
+  ['Continia Price Calculator','I designed a calculator for partners comparing the cost of different licences','Tools','The tool shows how licence choices affect the total price.'],
+  ['MasterQMS','I redesigned a dashboard for quality teams who needed to see the cost of complaints','Platforms','MasterQMS brings complaints, nonconformities and costs into one view.'],
 ];
 const num = n=>String(n).padStart(2,'0');
 export function homepage(standalone=false,css,js,links={}){
