@@ -97,7 +97,7 @@ ${(asset && /\.mp4($|\?)/i.test(asset)) || (cover && cover!=='elektro') ?
  `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>`}
 ${links[name]?'<span class="case-cue" aria-hidden="true">View case ↗</span>':''}
 </div>
-<h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title} <span aria-hidden="true">↗</span></a>` : title}</h3><p class="meta">${outcome}</p>
+<h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title}</a>` : title}</h3><p class="meta">${outcome}</p>
 </article>`).join('')}
 </div>
 </main>
