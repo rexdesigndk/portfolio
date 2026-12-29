@@ -20,6 +20,7 @@
    to.hidden=false;
    to.inert=false;
    if(!next)layout();
+   to.querySelector('h2').focus({preventScroll:true});
    if(!motion)return;
    const exit=from.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-out',fill:'forwards'});
    exit.onfinish=()=>{
@@ -36,5 +37,5 @@
    history.pushState(null,'',link.href);
    show(i);
  }));
- addEventListener('popstate',()=>show(location.pathname.endsWith('/about.html')?1:0));
+ addEventListener('popstate',()=>show(/\/about(?:\.html|\/)?$/.test(location.pathname)?1:0));
 })();

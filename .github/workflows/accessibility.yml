@@ -1,0 +1,24 @@
+name: Accessibility checks
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build portfolio with local case fixture
+        run: |
+          node standalone.mjs
+          npm install --prefix tests --no-audit --ignore-scripts --no-fund --no-save playwright-core@1.55.0 axe-core@4.10.3
+      - name: Check WCAG A and AA rules, reflow and keyboard navigation
+        run: |
+          python3 -m http.server 8173 --bind 127.0.0.1 --directory dist &
+          trap 'kill $!' EXIT
+          node tests/accessibility.mjs

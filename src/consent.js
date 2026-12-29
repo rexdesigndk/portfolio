@@ -13,9 +13,11 @@
  }
  function open(){
    banner.hidden=false;
-   banner.querySelector('h2').focus({preventScroll:true});
+   banner.querySelector('h2').focus();
  }
- new ResizeObserver(()=>document.body.style.setProperty('--banner-height',banner.offsetHeight+'px')).observe(banner);
+ banner.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){e.preventDefault();banner.hidden=true;opener?.focus()}
+ });
  document.querySelectorAll('.settings').forEach(button=>button.onclick=()=>{opener=button;open()});
  function enable(){
    if(!id||active)return;
@@ -37,7 +39,7 @@
  }
  function choose(value){
    try{localStorage.setItem(key,JSON.stringify({value,until:Date.now()+ttl*1000}))}catch{}
-   banner.hidden=true;opener?.focus();update(value);
+   banner.hidden=true;(opener||[...document.querySelectorAll('.settings')].find(b=>b.getClientRects().length))?.focus();update(value);
    if(value==='yes'){if(id)window['ga-disable-'+id]=false;enable()}else disable();
  }
  document.querySelector('#accept').onclick=()=>choose('yes');

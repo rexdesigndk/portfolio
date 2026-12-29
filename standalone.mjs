@@ -48,9 +48,9 @@ if(cases.has(page)){
  const about=page==='about';
  if(about)html=html.replace(/<title>.*?<\/title>/,'<title>About me | Jesper Rex</title>');
  html=html.replace(/<\/header>([^]*?)<\/main>/,(_,work)=>`</header>
- <div class="panels" aria-live="polite">
+ <div class="panels">
  <div class="panel" ${about?'hidden':''}>${work}</div>
- <div class="panel" ${about?'':'hidden'}><div class="story"><h2 class="about-title">About me</h2>${read('about.html')}</div></div>
+ <div class="panel" ${about?'':'hidden'}><div class="story"><h2 class="about-title" tabindex="-1">About me</h2>${read('about.html')}</div></div>
  </div></main>`);
  html=html.replace('</body>','<script>'+read('switch.js')+'</script></body>');
 }else{
@@ -58,6 +58,7 @@ if(cases.has(page)){
  html=html.replace(/<title>.*?<\/title>/,'<title>'+title+' | Jesper Rex</title>').replace(/<h1>.*?<\/h1>/,'<p class="role">Senior Product Designer</p>').replace(/<\/header>[^]*?<\/main>/,'</header><div class="story"><h1>'+title+'</h1>'+read(page+'.html')+'</div></main>').replace(read('navigation.js'),'');
 }
 html=html.replace('href="./'+(home?'':page+'.html')+'">'+(home?'Work':page==='about'?'About me':'Privacy policy'), 'aria-current="page" $&');
+html=html.replace('</header>','</header><div id="content" tabindex="-1">').replace('</main>','</div></main>')
 const footer=html.match(/<div class="legal">.*?<\/div>/)[0];
 html=html.replace('</main>','</main><footer>'+footer+'</footer>');
 html=html.replace('</body>',banner+'<script>'+read('consent.js')+'</script></body>')
@@ -66,7 +67,7 @@ const slug=page==='preview-continia'?'continia-partnerzone':page.slice(5)
 if(page==='index'||page==='about'||cases.has(page)){
   const dir=cases.has(page)?'cases/'+slug:home?'home':'about'
   mkdirSync('dist/'+dir,{recursive:true})
-  const alias=html.replace('<head>','<head><base href="'+(cases.has(page)?'../../':'../')+'">')
+  const alias=html.replace('href="#content"','href="./'+dir+'/#content"').replace('<head>','<head><base href="'+(cases.has(page)?'../../':'../')+'">')
   writeFileSync('dist/'+dir+'/index.html',alias.replace('</body>',cases.has(page)?'<script type="module" src="./editor.mjs"></script></body>':'</body>'))
 }
 }
