@@ -43,7 +43,7 @@ ${standalone?'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 <body id="top">
 <a class="skip" href="#work">Skip to work</a>
 <aside>
-<a class="brand" href="#top" aria-label="Jesper Rex"><svg aria-hidden="true" width="172" height="58" viewBox="0 0 202 68" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="max-width:100%;height:auto">
+<a class="brand" style="width:clamp(116px,calc(100vw - 200px),172px)" href="#top" aria-label="Jesper Rex"><svg aria-hidden="true" width="172" height="58" viewBox="0 0 202 68" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="max-width:100%;height:auto">
 <g transform="rotate(-5 101 34)">
 <path d="M12 24C5 17 58 2 65 10C69 15 43 23 37 21C33 19 47 7 47 11C47 17 25 61 10 54C-5 47 39 38 51 31C61 24 51 21 45 32C39 44 54 38 67 25C72 20 64 21 65 29C66 36 66 40 56 39C57 36 67 36 78 25L59 58C65 44 81 20 86 26C90 32 75 42 74 37C79 40 91 33 97 28C103 21 93 23 89 33C85 44 101 35 108 25L102 37Q112 22 116 25L115 28L122 24"/>
 <path d="M125 41Q138 18 143 14M122 22C115 19 150 3 163 11C174 20 134 32 133 31C141 28 148 45 173 49C181 50 190 49 196 47" />
