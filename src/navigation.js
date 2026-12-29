@@ -68,6 +68,7 @@ function makeLens(cue,source){
  const ctx=surface.getContext('2d'), crop=sample.getContext('2d',{willReadFrequently:true});
  if(!ctx||!crop)return;
  let map,output;
+ surface.hidden=true;
  cue.prepend(surface);
  return (x,y,box)=>{
    const sw=source.videoWidth||source.naturalWidth,sh=source.videoHeight||source.naturalHeight;
@@ -131,6 +132,6 @@ for(const card of cards){
  }
  card.addEventListener('pointermove',move);
  card.addEventListener('pointerleave',stop);
- motion.addEventListener('change',()=>{stop();cue.style.transform=''});
+ motion.addEventListener('change',()=>{if(motion.matches){stop();cue.style.transform=''}});
  solid.addEventListener('change',stop);
 }
