@@ -93,7 +93,7 @@ ${projects.map(([name,title,category,outcome,cover,asset],i)=>`
 ${(asset && /\.mp4($|\?)/i.test(asset)) || (cover && cover!=='elektro') ?
  `<video muted loop playsinline preload="metadata" ${asset && /\.mp4($|\?)/i.test(asset) ? `src="${asset}"` : `poster="${asset||'./covers/'+cover+'.webp'}" src="./covers/${cover}.mp4"`} width="960" height="644" aria-hidden="true"></video>
  <button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}"><span aria-hidden="true"></span></button>` :
- asset || cover==='elektro' ? `<img src="${asset||'./covers/elektro.webp'}" alt="${cover==='elektro'?'Pipe configurator on a tablet':name}" loading="lazy">` :
+ asset || cover==='elektro' ? `<img src="${asset||'./covers/elektro-configurator.webp'}" alt="${cover==='elektro'?'Elektro Isola pipe configurator showing material, inner and outer diameters, length and quantity':name}" loading="lazy">` :
  `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>`}
 ${links[name]?'<span class="case-cue" aria-hidden="true">View case ↗</span>':''}
 </div>
