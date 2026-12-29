@@ -189,3 +189,4 @@ aside{overflow-wrap:anywhere}
 @media(max-width:380px){.connect{font-size:11px;gap:4px;padding-inline:8px}}
 @media(min-width:700px) and (max-width:1100px){aside .legal{font-size:11px;column-gap:10px}}
 @media(min-width:700px) and (max-height:820px){aside{position:static}}
+@media(max-width:350px){.connect svg{display:none}.connect{padding-inline:6px;letter-spacing:-.04em}}
