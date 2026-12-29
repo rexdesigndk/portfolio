@@ -49,7 +49,7 @@ for(const width of [320,1440]){
    await Promise.all(images.map(img=>{img.loading='eager';return img.decode()}))
    return images.length===7 && images.every(img=>img.naturalWidth>0)
  }),'About gallery and portrait')
- check(await page.locator('.local-time:visible time').evaluate(el=>/^\d{1,2}:\d{2} [AP]M$/.test(el.textContent)),'Danish clock')
+ check(await page.locator('.local-time:visible time').evaluate(el=>el.textContent===new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Copenhagen',hour:'numeric',minute:'2-digit'}).format(new Date()).replace(/\s/g,' ')),'Danish clock')
  await page.goBack()
  await page.locator('.projects').waitFor({timeout:4000})
  check(await page.locator('.projects video').evaluateAll(v=>v.every(el=>el.paused)),'reduced motion')
