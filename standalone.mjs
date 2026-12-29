@@ -27,7 +27,10 @@ for(const story of published){
   cases.set(page,renderCase(story));
 }
 projects.sort((a,b)=>(rankings.get(a)??Infinity)-(rankings.get(b)??Infinity))
-if(!links['Continia PartnerZone'])cases.set('preview-continia',renderCase(JSON.parse(read('continia.json'))));
+if(!links['Continia PartnerZone']){
+  cases.set('preview-continia',renderCase(JSON.parse(read('continia.json'))))
+  links['Continia PartnerZone']='preview-continia'
+}
 const base=homepage(true,read('style.css')+read('pages.css'),read('navigation.js'),links);
 const banner=`<section class="choice" hidden aria-labelledby="cookie-title">
 <h2 id="cookie-title" tabindex="-1">Analytics cookies</h2>

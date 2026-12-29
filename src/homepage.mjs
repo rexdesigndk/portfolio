@@ -88,13 +88,14 @@ ${standalone?'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?fam
 <div class="projects grid-4 gap-16" style="--row-gap:var(--space-24)">
 ${projects.map(([name,title,category,outcome,cover,asset],i)=>`
 <article class="span-2 tablet-full" id="case-${i+1}" aria-labelledby="project-${i+1}">
-${asset && /\.mp4($|\?)/i.test(asset) ? `<video class="preview" controls muted playsinline preload="metadata" src="${asset}" aria-label="${name}"></video>` :
- asset && (!cover||cover==='elektro') ? `<img class="preview" src="${asset}" alt="${name}" loading="lazy">` :
- !cover ? `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>` :
- cover==='elektro' ? '<img class="preview" src="./covers/elektro.webp" alt="Pipe configurator on a tablet" width="2048" height="1474" loading="lazy">' :
- `<button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}">
- <video muted loop playsinline preload="none" poster="${asset||`./covers/${cover}.webp`}" src="./covers/${cover}.mp4" width="960" height="644" aria-hidden="true"></video>
- <span aria-hidden="true"></span></button>`}
+<div class="case-media">
+${(asset && /\.mp4($|\?)/i.test(asset)) || (cover && cover!=='elektro') ?
+ `<video muted loop playsinline preload="metadata" ${asset && /\.mp4($|\?)/i.test(asset) ? `src="${asset}"` : `poster="${asset||'./covers/'+cover+'.webp'}" src="./covers/${cover}.mp4"`} width="960" height="644" aria-hidden="true"></video>
+ <button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}"><span aria-hidden="true"></span></button>` :
+ asset || cover==='elektro' ? `<img src="${asset||'./covers/elektro.webp'}" alt="${cover==='elektro'?'Pipe configurator on a tablet':name}" loading="lazy">` :
+ `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>`}
+${links[name]?'<span class="case-cue" aria-hidden="true">View case ↗</span>':''}
+</div>
 <h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title} <span aria-hidden="true">↗</span></a>` : title}</h3><p class="meta">${outcome}</p>
 </article>`).join('')}
 </div>

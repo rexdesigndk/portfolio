@@ -16,6 +16,11 @@ jobs:
       - name: Build portfolio with local case fixture
         run: |
           node standalone.mjs
+          python3 - <<'PY'
+          from pathlib import Path
+          for p in Path("covers").glob("*.mp4"):
+              print("MEDIA",p.name,"audio handler present:",b"soun" in p.read_bytes())
+          PY
           npm install --prefix tests --no-audit --ignore-scripts --no-fund --no-save playwright-core@1.55.0 axe-core@4.10.3
       - name: Check WCAG A and AA rules, reflow and keyboard navigation
         run: |

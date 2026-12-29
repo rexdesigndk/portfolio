@@ -73,13 +73,27 @@ article{scroll-margin:var(--space-16)}
 article:nth-child(2) .frame{background:var(--grey-800);aspect-ratio:.885}
 article:nth-child(3) .frame{background:var(--grey-800);aspect-ratio:1.39}
 article:nth-child(4) .frame{background:var(--grey-900);aspect-ratio:1.1}
-.preview,.preview video{display:block;width:100%;height:auto;border-radius:5px}
-button.preview{position:relative;padding:0;border:0;background:var(--grey-900);cursor:pointer}
-.preview span{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#010101b8}
+.projects article{position:relative;isolation:isolate;align-self:start}
+.case-media{position:relative;overflow:hidden;border-radius:5px}
+.case-media video,.case-media img{display:block;width:100%;height:auto}
+.case-media video{aspect-ratio:960/644;object-fit:cover}
+button.preview{position:absolute;z-index:3;right:6px;bottom:6px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer}
+.preview span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#010101cf;pointer-events:none}
+.preview:is(:hover,:focus-visible) span{background:#010101;outline:1px solid white}
+.read-case::after{content:"";position:absolute;inset:0;z-index:1;border-radius:5px}
+.read-case:focus-visible::after{outline:3px solid white;outline-offset:3px}
+.case-cue{position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform:translate(12px,12px);padding:10px 15px;border-radius:40px;color:#010101;background:white;font-size:14px;font-weight:600;opacity:0;box-shadow:0 2px 12px #0004}
+@media(hover:hover) and (pointer:fine){
+ .projects article:has(.read-case:hover) .case-cue{opacity:1}
+ .projects article:has(.read-case:hover) .case-media :is(img,video,.frame){opacity:.75}
+}
+@media(prefers-reduced-motion:no-preference){
+ .case-media :is(img,video,.frame),.case-cue{transition:opacity .18s ease}
+}
 .preview span:before{content:"";border:6px solid transparent;border-left:10px solid white;border-right:none;margin-left:2px}
 .preview.playing span:before{border:0;border-inline:3px solid white;width:4px;height:12px;margin:0}
 .preview:focus-visible{outline:2px solid white;outline-offset:3px}
-.frame + h3,.preview + h3{margin-top:var(--space-16)}
+.case-media + h3{margin-top:var(--space-16)}
 h2,h3{font:600 16px/1.35 var(--heading);color:var(--headline);letter-spacing:-.01em;margin:0;text-wrap:balance}
 .meta{color:var(--muted);line-height:1.42;font-size:13px;margin:var(--space-4) 0 0;text-wrap:pretty}
 a:hover{text-decoration:underline}

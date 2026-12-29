@@ -9,7 +9,9 @@ function layout(){
     card.style.gridRow=grid.classList.contains('ready')&&!card.hidden?'span '+(card.offsetHeight+gap):'';
   }
 }
-new ResizeObserver(layout).observe(document.body);
+const resize=new ResizeObserver(layout);
+resize.observe(document.body);
+for(const card of cards)resize.observe(card);
 addEventListener('resize',layout);
 document.fonts.ready.then(layout);
 layout();
@@ -22,7 +24,7 @@ const previews=new IntersectionObserver(entries=>{
   }
 },{threshold:[0,0.25]});
 for(const button of grid.querySelectorAll('button.preview')){
-  const video=button.querySelector('video');
+  const video=button.parentElement.querySelector('video');
   function update(){
     button.classList.toggle('playing',!video.paused);
     button.setAttribute('aria-label',(video.paused?'Play ':'Pause ')+button.dataset.name+' preview');
@@ -34,4 +36,18 @@ for(const button of grid.querySelectorAll('button.preview')){
   };
   motion.addEventListener('change',()=>{if(motion.matches) video.pause()});
   previews.observe(video);
+}
+
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
+for(const card of cards){
+ const cue=card.querySelector('.case-cue');
+ if(!cue)continue;
+ const media=cue.parentElement;
+ card.addEventListener('pointermove',event=>{
+   if(!finePointer.matches||motion.matches||event.pointerType==='touch')return;
+   const box=media.getBoundingClientRect();
+   const x=Math.min(box.width-cue.offsetWidth-12,Math.max(12,event.clientX-box.left+16));
+   const y=Math.min(box.height-cue.offsetHeight-56,Math.max(12,event.clientY-box.top+16));
+   cue.style.transform='translate('+x+'px,'+y+'px)';
+ });
 }
