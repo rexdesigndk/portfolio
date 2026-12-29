@@ -3,6 +3,7 @@ import {publishedCases,renderCase} from './src/cases.mjs';
 import {homepage,projects} from "./src/homepage.mjs";
 const read=file=>readFileSync('src/'+file,'utf8');
 mkdirSync('dist',{recursive:true});
+writeFileSync('dist/site.webmanifest',JSON.stringify({name:'Jesper Rex',short_name:'Jesper Rex',start_url:'./',display:'browser',icons:[192,512].map(size=>({src:'./covers/icon'+size+'.png',type:'image/png',sizes:size+'x'+size}))}))
 cpSync('covers','dist/covers',{recursive:true});
 const cases=new Map();
 const links=Object.create(null);
@@ -39,7 +40,7 @@ const banner=`<section class="choice" hidden aria-labelledby="cookie-title">
 for(const page of ['index','about','privacy',...cases.keys()]){
 const home=page==='index';
 let html=base.replace('href="#top"','href="./"').replace('</aside>',`
-<div class="legal"><dl class="facts"><dt>Location</dt><dd>Odense, Denmark</dd></dl><a href="./privacy.html">Privacy policy</a><button class="settings">Cookie settings</button></div></aside>`);
+<div class="legal"><span class="local-time"><i aria-hidden="true"></i><span><time></time>Odense, Denmark</span></span><a href="./privacy.html">Privacy policy</a><button class="settings">Cookie settings</button></div></aside>`);
 if(cases.has(page)){
  const c=cases.get(page);
  html=html.replace(/<title>.*?<\/title>/,()=>'<title>'+c.title+' | Jesper Rex</title>')
@@ -48,12 +49,13 @@ if(cases.has(page)){
    .replace(/<\/header>[^]*?<\/main>/,()=>'</header>'+c.html+'</main>')
    .replace(read('navigation.js'),'');
 }else if(page!=='privacy'){
+ html=html.replace('<nav class="social"',read('profile.html')+'<nav class="social"');
  const about=page==='about';
  if(about)html=html.replace(/<title>.*?<\/title>/,'<title>About me | Jesper Rex</title>');
  html=html.replace(/<\/header>([^]*?)<\/main>/,(_,work)=>`</header>
  <div class="panels">
  <div class="panel" ${about?'hidden':''}>${work}</div>
- <div class="panel" ${about?'':'hidden'}><div class="story"><h2 class="about-title" tabindex="-1">About me</h2>${read('about.html')}</div></div>
+ <div class="panel" ${about?'':'hidden'}><div class="story bio"><h2 class="about-title" tabindex="-1">About me</h2>${read('about.html')}</div></div>
  </div></main>`);
  html=html.replace('</body>','<script>'+read('switch.js')+'</script></body>');
 }else{
@@ -64,7 +66,7 @@ html=html.replace('href="./'+(home?'':page+'.html')+'">'+(home?'Work':page==='ab
 html=html.replace('</header>','</header><div id="content" tabindex="-1">').replace('</main>','</div></main>')
 const footer=html.match(/<div class="legal">.*?<\/div>/)[0];
 html=html.replace('</main>','</main><footer>'+footer+'</footer>');
-html=html.replace('</body>',banner+'<script>'+read('consent.js')+'</script></body>')
+html=html.replace('</body>',banner+'<script>'+read('clock.js')+'</script><script>'+read('consent.js')+'</script></body>')
 writeFileSync('dist/'+page+'.html',html)
 const slug=page==='preview-continia'?'continia-partnerzone':page.slice(5)
 if(page==='index'||page==='about'||cases.has(page)){

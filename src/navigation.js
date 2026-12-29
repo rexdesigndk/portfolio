@@ -126,7 +126,7 @@ for(const card of cards){
    if(!failed&&!solid.matches&&source?.tagName==='VIDEO'&&!source.paused)frame=requestAnimationFrame(draw);
  }
  function move(event){
-   if(event.pointerType==='touch'||!finePointer.matches||motion.matches||event.target.closest('button'))return stop();
+   if(event.pointerType==='touch'||!finePointer.matches||motion.matches||event.target.closest('button.preview'))return stop();
    px=event.clientX;py=event.clientY;dirty=true;
    if(!frame)frame=requestAnimationFrame(draw);
  }
@@ -134,4 +134,14 @@ for(const card of cards){
  card.addEventListener('pointerleave',stop);
  motion.addEventListener('change',()=>{if(motion.matches){stop();cue.style.transform=''}});
  solid.addEventListener('change',stop);
+}
+
+for(const button of document.querySelectorAll('.pending')){
+ let timer;
+ button.addEventListener('click',()=>{
+   const card=button.closest('article');
+   card.classList.add('notified');
+   clearTimeout(timer);
+   timer=setTimeout(()=>card.classList.remove('notified'),2400);
+ });
 }

@@ -12,6 +12,10 @@ export function homepage(standalone=false,css,js,links={}){
  const mail='mailto:jesperex@gmail.com';
  return `<!doctype html>
 <html lang="en"><head>
+<link rel="icon" sizes="32x32" href="./covers/icon32.png">
+<link rel="icon" sizes="192x192" href="./covers/icon192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./covers/icon180.png">
+<link rel="manifest" href="./site.webmanifest">
 <meta charset="utf-8"><meta name="color-scheme" content="only dark"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jesper Rex R&oslash;rk&aelig;r &middot; Senior Product Designer | B2B SaaS</title>
 <meta name="description" content="Jesper Rex, Senior Product Designer focused on B2B SaaS adoption and engagement. Daily active users grew 230% after the Continia PartnerZone redesign.">
@@ -95,9 +99,9 @@ ${(asset && /\.mp4($|\?)/i.test(asset)) || (cover && cover!=='elektro') ?
  <button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}"><span aria-hidden="true"></span></button>` :
  asset || cover==='elektro' ? `<img src="${asset||'./covers/elektro-configurator.webp'}" alt="${cover==='elektro'?'Elektro Isola pipe configurator showing material, inner and outer diameters, length and quantity':name}" loading="lazy">` :
  `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>`}
-${links[name]?'<span class="case-cue" aria-hidden="true">View case ↗</span>':''}
+${links[name]?'<span class="case-cue" aria-hidden="true">View case ↗</span>':'<span class="case-cue" aria-hidden="true">Coming soon</span>'}
 </div>
-<h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title}</a>` : title}</h3><p class="meta">${outcome}</p>
+<h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title}</a>` : `<button type="button" class="read-case pending">${title}<span class="sr"> — Coming soon</span></button>`}</h3><p class="meta">${outcome}</p>
 </article>`).join('')}
 </div>
 </main>
