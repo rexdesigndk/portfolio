@@ -80,8 +80,8 @@ article:nth-child(4) .frame{background:var(--grey-900);aspect-ratio:1.1}
 .case-media{position:relative;overflow:hidden}
 .case-media video,.case-media img{display:block;width:100%;height:auto}
 .case-media video{aspect-ratio:960/644;object-fit:cover}
-button.preview{position:absolute;z-index:3;right:6px;bottom:6px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer}
-.preview span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;pointer-events:none}
+button.preview{position:absolute;z-index:3;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:0;background:transparent;cursor:pointer}
+.preview span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;pointer-events:none}
 .preview:is(:hover,:focus-visible) span{outline:1px solid #ffffffbd}
 .read-case::after{content:"";position:absolute;inset:0;z-index:1;border-radius:5px}
 .read-case:focus-visible::after{outline:3px solid white;outline-offset:3px}
