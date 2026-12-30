@@ -26,6 +26,9 @@ for(const width of [320,1440]){
  for(const path of ['','about.html','privacy.html','cases/continia-partnerzone/']){
    await go(path)
    await scan(path||'work')
+   check(await page.locator('img,video,.case-media,.frame,.media-slot').evaluateAll(nodes=>
+     nodes.every(node=>getComputedStyle(node).borderRadius==='8px')
+   ),path+' media corners')
    if(path.startsWith('cases/')){
      const summary=page.locator('aside .case-summary')
      assert.equal(await page.locator('aside .social').count(),0)

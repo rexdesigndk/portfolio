@@ -66,7 +66,7 @@ main,.panel,.choice{min-width:0;overflow-wrap:anywhere}
 body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .profile{font-size:14px;line-height:1.5;color:#bbb;max-width:380px;margin-bottom:16px}
 .identity{display:flex;align-items:center;gap:16px}
-.identity img{border-radius:50%}
+
 .profile h1{font-size:18px;color:white;font-weight:600;margin:0}
 .profile h2{margin:22px 0 6px;font-size:14px;border-top:1px solid #303030;padding-top:14px}
 .profile p,.profile dl{margin:0;color:inherit}
@@ -80,12 +80,12 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .personal h4{font:600 16px/1.4 var(--heading);margin:8px 0;color:white}
 .personal h4 span{font-size:14px;font-weight:400;color:#bbb;margin-left:6px}
 .personal p{margin:0 0 18px}
-.personal img{width:100%;height:auto;display:block;border-radius:12px}
+.personal img{width:100%;height:auto;display:block}
 .personal section>img,.phones{margin-top:auto}
 .phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;align-items:end}
 .travel{grid-column:1/-1}
 @media(max-width:1100px){.personal{grid-template-columns:1fr}.profile{font-size:13px}.identity{flex-wrap:wrap;gap:10px}}
-@media(max-width:699px){.travel>div{grid-template-columns:1fr}.profile{max-width:none}.profile h2{margin-top:14px;padding-top:8px}.personal img{border-radius:7px}}
+@media(max-width:699px){.travel>div{grid-template-columns:1fr}.profile{max-width:none}.profile h2{margin-top:14px;padding-top:8px}}
 @media(min-width:700px) and (max-width:1050px),(max-height:900px){body:has(.panel:not([hidden],[inert]) .bio) aside{position:static}}
 
 .case-sidebar .brand{margin-bottom:8px}
@@ -130,7 +130,7 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 
 .case h2{font-size:16px;line-height:1.4}
 .story.bio h3{font-size:14px}
-.case .media-slot{display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:16/9;border-radius:6px;background:#101010;color:#a6a6a6;font-size:13px;text-align:center;padding:12px}
+.case .media-slot{display:grid;place-items:center;min-width:0;width:100%;aspect-ratio:16/9;background:#101010;color:#a6a6a6;font-size:13px;text-align:center;padding:12px}
 .case .gallery.even .media-slot{aspect-ratio:1.2}
 .case .gallery.wide .media-slot{aspect-ratio:1.6}
 .case .gallery.wide .media-slot:nth-child(even){aspect-ratio:auto;align-self:stretch}
