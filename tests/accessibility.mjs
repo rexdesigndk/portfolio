@@ -106,6 +106,11 @@ for(const width of [320,1440]){
  const lens=card.locator('.case-cue canvas')
  await lens.waitFor({state:'visible',timeout:5000})
  assert.ok(await lens.evaluate(c=>c.getContext('2d').getImageData(1,1,1,1).data[3]===255))
+ assert.ok(await card.evaluate(node=>{
+   const cue=getComputedStyle(node.querySelector('.case-cue'),'::after')
+   const control=getComputedStyle(node.querySelector('button.preview span'))
+   return cue.backgroundImage.includes('linear-gradient') && cue.backgroundImage===control.backgroundImage && cue.color===control.color
+ }))
  // Sample the frosted fill under the label at both ends of the luminance range.
  for(const bg of ['black','white']){
    const sample=await page.evaluateHandle(bg=>{
@@ -129,7 +134,7 @@ for(const width of [320,1440]){
      const ink=lum(getComputedStyle(node.firstChild).color.match(/\d+/g))
      let min=Infinity
      for(let x=28;x<=116;x+=4)for(let y=23;y<=37;y+=2)
-       min=Math.min(min,(lum(ctx.getImageData(x,y,1,1).data)+.05)/(ink+.05))
+       min=Math.min(min,(ink+.05)/(lum(ctx.getImageData(x,y,1,1).data)+.05))
      node.remove()
      return min
    },png.toString('base64'))
