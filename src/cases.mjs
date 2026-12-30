@@ -21,19 +21,23 @@ const blocks={
     return '<div class="grid-4 pair">'+b.items.map(item=>half(figure(item))).join('')+'</div>';
   },
   split:b=>row('<h2>'+escape(b.heading)+'</h2><br>'+copy(b),figure(b)),
-  results:b=>row(stat(b.value,b.label),stat(b.second_value,b.second_label))
+  results:b=>stat(b.value,b.label)+(b.second_value?stat(b.second_value,b.second_label):'')
 };
 export function renderCase(story){
   const c=story.content;
   if(!c.title || !c.body?.length) throw Error('Missing case title or body');
+  const results=c.body.filter(b=>b.component==='results').map(blocks.results).join('');
   return {
     title:escape(c.title),description:escape(c.summary),
-    html:'<article class="case"><div><p class="label">'+escape(story.name)+'</p>'+
-      row('<h1>'+escape(c.title)+'</h1>','<p>'+escape(c.summary)+'</p>')+'</div>'+
-      c.body.map(b=>{
+    sidebar:'<div class="case-summary"><a class="back" href="./"><span aria-hidden="true">←</span> Back to work</a>'+
+      '<p class="project-name">'+escape(story.name)+'</p><h1>'+escape(c.title)+'</h1>'+
+      '<p class="case-intro">'+escape(c.summary)+'</p>'+
+      (results?'<h2>Results</h2><div class="case-results">'+results+'</div>':'')+'</div>',
+    html:'<article class="case" aria-label="'+escape(story.name)+'">'+
+      c.body.filter(b=>b.component!=='results').map(b=>{
         if(!Object.hasOwn(blocks,b.component))throw Error('Unknown case module '+b.component);
         return blocks[b.component](b);
-      }).join('')+'<a class="back" href="./">← All work</a></article>'
+      }).join('')+'</article>'
   };
 }
 export async function publishedCases(token){

@@ -87,3 +87,18 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 @media(max-width:1100px){.personal{grid-template-columns:1fr}.profile{font-size:13px}.identity{flex-wrap:wrap;gap:10px}}
 @media(max-width:699px){.travel>div{grid-template-columns:1fr}.profile{max-width:none}.profile h2{margin-top:14px;padding-top:8px}.personal img{border-radius:7px}}
 @media(min-width:700px) and (max-width:1050px),(max-height:900px){body:has(.panel:not([hidden],[inert]) .bio) aside{position:static}}
+
+.case-sidebar .brand{margin-bottom:8px}
+.case-summary{margin-bottom:20px;max-width:48ch;font-size:16px}
+.case-summary .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#ccc;font-size:14px;text-decoration:none;margin-bottom:18px}
+.case-summary .back:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
+.case-summary p{margin:0;color:#bdbdbd;font-size:clamp(14px,1.08vw,17px);line-height:1.5;white-space:pre-line}
+.case-summary .project-name{font-size:13px;margin-bottom:8px}
+.case-summary h1{color:var(--headline);font:600 clamp(22px,1.85vw,32px)/1.14 var(--heading);letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
+.case-summary h2{margin:28px 0 10px;font-size:14px}
+.case-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:16px}
+.case-results .stat{border-top:1px solid var(--grey-700);padding-top:12px}
+.case-results strong{font-size:clamp(26px,2.1vw,36px);color:var(--headline)}
+.case-results p{font-size:14px;line-height:1.4}
+@media(min-width:700px) and (max-width:1100px){.case-sidebar{position:static}}
+@media(max-width:699px){.case-summary .back{margin-bottom:8px}.case-summary h2{margin-top:20px}.case-summary{max-width:none}}

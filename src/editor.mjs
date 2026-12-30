@@ -12,6 +12,7 @@ if(window.parent!==window && new URLSearchParams(location.search).has('_storyblo
       if(story?.content?.component!=='case_study')return
       try{
         const result=renderCase(story)
+        document.querySelector('.case-summary').outerHTML=result.sidebar
         document.querySelector('.case').outerHTML=result.html
         note.hidden=true
       }catch{

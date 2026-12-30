@@ -26,6 +26,16 @@ for(const width of [320,1440]){
  for(const path of ['','about.html','privacy.html','cases/continia-partnerzone/']){
    await go(path)
    await scan(path||'work')
+   if(path.startsWith('cases/')){
+     const summary=page.locator('aside .case-summary')
+     assert.equal(await summary.locator('h1').count(),1)
+     assert.ok(await summary.locator('.case-intro').innerText())
+     assert.equal(await summary.locator('.stat').count(),2)
+     assert.equal(await page.locator('main h1,main .stat').count(),0)
+     assert.equal(await summary.locator('.back').evaluate(a=>new URL(a.href).pathname),'/')
+     const box=await summary.boundingBox(),story=await page.locator('.case').boundingBox()
+     check(width<700?box.y+box.height<=story.y:box.x+box.width<=story.x,'Case overview layout')
+   }
    await key('Tab')
    check(await focus()==='skip','first tab '+path)
    await key('Enter')
