@@ -7,6 +7,16 @@ export const projects = [
   ['Egeskov','I designed a mobile checkout for visitors buying tickets for a specific date','Web','Egeskov visitors choose their visit date before selecting tickets.','egeskov'],
 ];
 const num = n=>String(n).padStart(2,'0');
+function preview(name,cover,asset,fallback){
+ const mp4=asset && /\.mp4($|\?)/i.test(asset)
+ const animated=['Continia PartnerZone','Scankab','Continia Price Calculator'].includes(name)
+ const video=animated && (mp4?asset:['continia','scankab'].includes(cover)?'./covers/'+cover+'.mp4':'')
+ const still=(asset&&!mp4?asset:'') || (cover==='egeskov'?'./covers/egeskov-mobile.webp':cover==='elektro'?'./covers/elektro-configurator.webp':cover?'./covers/'+cover+'.webp':'')
+ if(video)return '<video muted loop playsinline preload="metadata" '+(still?'poster="'+still+'" ':'')+'src="'+video+'" width="960" height="644" aria-hidden="true"></video>'+
+ '<button class="preview" type="button" aria-label="Play '+name+' preview" data-name="'+name+'"><span aria-hidden="true"></span></button>'
+ const alt=cover==='egeskov'?'Egeskov mobile homepage, ticket selection and order summary':cover==='elektro'?'Elektro Isola pipe configurator showing material, inner and outer diameters, length and quantity':name
+ return still?'<img src="'+still+'" alt="'+alt+'" loading="lazy">':'<div class="frame" aria-hidden="true">'+fallback+'</div>'
+}
 export function homepage(standalone=false,css,js,links={}){
  const count=num(projects.length);
  const mail='mailto:jesperex@gmail.com';
@@ -94,11 +104,7 @@ SOFTWARE.
 ${projects.map(([name,title,category,outcome,cover,asset],i)=>`
 <article class="span-2 tablet-full" id="case-${i+1}" aria-labelledby="project-${i+1}">
 <div class="case-media">
-${(asset && /\.mp4($|\?)/i.test(asset)) || (cover && cover!=='elektro') ?
- `<video muted loop playsinline preload="metadata" ${asset && /\.mp4($|\?)/i.test(asset) ? `src="${asset}"` : `poster="${asset||'./covers/'+cover+'.webp'}" src="./covers/${cover}.mp4"`} width="960" height="644" aria-hidden="true"></video>
- <button class="preview" type="button" aria-label="Play ${name} preview" data-name="${name}"><span aria-hidden="true"></span></button>` :
- asset || cover==='elektro' ? `<img src="${asset||'./covers/elektro-configurator.webp'}" alt="${cover==='elektro'?'Elektro Isola pipe configurator showing material, inner and outer diameters, length and quantity':name}" loading="lazy">` :
- `<div class="frame" aria-hidden="true">${num(i+1)} / ${count}</div>`}
+${preview(name,cover,asset,num(i+1)+" / "+count)}
 ${links[name]?'<span class="case-cue" aria-hidden="true">View case ↗</span>':'<span class="case-cue" aria-hidden="true">Coming soon</span>'}
 </div>
 <h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title}</a>` : `<button type="button" class="read-case pending">${title}<span class="sr"> — Coming soon</span></button>`}</h3><p class="meta">${outcome}</p>

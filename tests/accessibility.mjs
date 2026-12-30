@@ -53,6 +53,8 @@ for(const width of [320,1440]){
    check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' text spacing')
  }
  await go('')
+ await page.locator('.projects img[src$="egeskov-mobile.webp"]').evaluate(img=>{img.loading='eager';return img.decode()})
+ assert.deepEqual(await page.locator('.projects button.preview').evaluateAll(nodes=>nodes.map(n=>n.dataset.name)),['Continia PartnerZone','Scankab'])
  const settings=page.locator('.settings:visible').first()
  await settings.focus()
  await key('Enter')
