@@ -104,12 +104,13 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 @media(max-width:699px){.case-summary .back{margin-bottom:8px}.case-summary h2{margin-top:20px}.case-summary{max-width:none}}
 
 .case :is(.gallery,.comparison,.case-facts,.case-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);margin:0;align-items:start}
+.case .gallery,.case .pair{gap:var(--media-space)}
 .case .gallery.wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 .case .gallery.tall{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .case .gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .case .gallery.stack{grid-template-columns:1fr}
 .case .gallery:not(.stack,.three)>figure:last-child:nth-child(odd){grid-column:1/-1}
-.case > :is(.gallery,.pair,figure):has(+ :is(.gallery,.pair,figure)){margin-bottom:calc(16px - var(--space-64))}
+.case > :is(.gallery,.pair,figure):has(+ :is(.gallery,.pair,figure)){margin-bottom:calc(var(--media-space) - var(--section-space))}
 .case .case-facts{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
 .case-facts div,.comparison section,.case .highlight{border-top:1px solid #383838;padding-top:16px}
 .case-facts dt{color:#aaa;font-size:13px}
@@ -125,5 +126,4 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .case .highlight strong{font-size:clamp(40px,6vw,88px)}
 @media(max-width:699px){
  .case :is(.gallery.gallery,.comparison,.case-list){grid-template-columns:1fr}
- .case > :is(.gallery,.pair,figure):has(+ :is(.gallery,.pair,figure)){margin-bottom:-16px}
 }

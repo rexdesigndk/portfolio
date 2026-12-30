@@ -90,7 +90,7 @@ SOFTWARE.
 <header><nav class="links" aria-label="Portfolio">
 <a href="./">Work</a><a href="./about.html">About me</a></nav><a class="connect" href="${mail}">Connect with me<span class="sr"> by email</span> <svg aria-hidden="true" viewBox="0 0 1024 1024" fill="currentColor"><path transform="translate(0 938.667) scale(1 -1)" d="M51.008-85.333l-51.008 51.008 962.406 962.406 51.008-51.008zM1024 240.923h-72.18v625.564h-625.564v72.18h697.744z"/></svg></a></header>
 <h2 class="sr" tabindex="-1">Selected work</h2>
-<div class="projects grid-4 gap-16" style="--row-gap:var(--space-24)">
+<div class="projects grid-4">
 ${projects.map(([name,title,category,outcome,cover,asset],i)=>`
 <article class="span-2 tablet-full" id="case-${i+1}" aria-labelledby="project-${i+1}">
 <div class="case-media">
