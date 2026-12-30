@@ -87,21 +87,27 @@ button.preview{position:absolute;z-index:3;right:6px;bottom:6px;display:grid;pla
 .case-cue{
  position:absolute;left:0;top:0;z-index:2;pointer-events:none;transform:translate(12px,12px);
  display:grid;place-items:center;isolation:isolate;overflow:hidden;border-radius:999px;
- padding:0 19px;height:44px;white-space:nowrap;opacity:0;color:white;background:#20212a33;
- font-size:14px;font-weight:500;box-shadow:0 5px 14px #0003,0 1px 3px #0003;
+ padding:0 20px;height:44px;white-space:nowrap;opacity:0;color:#141729;
+ background:rgb(255 255 255 / .12);font-size:14px;font-weight:600;letter-spacing:-.01em;
+ box-shadow:0 5px 18px #25294d1f,0 1px 4px #20224414;
 }
 .case-cue canvas,.case-cue::before,.case-cue::after{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
-.case-cue canvas{filter:saturate(1.3)}
-.case-cue::before{content:"";background:#17192388;backdrop-filter:blur(4px) saturate(1.4)}
-.case-cue:has(canvas:not([hidden])){background:transparent}
-.case-cue::after{
- content:"";background:linear-gradient(180deg,#ffffff44,transparent 11%,#080b158f 26%,#080b1599 74%,transparent 93%,#fff4),
- linear-gradient(90deg,transparent 0%,#080b1526 14% 86%,transparent 100%);
- box-shadow:inset 0 0 0 1px #ffffff42,inset 1px 1.5px 1px -1px #ffffffe6,inset -1px -1.5px 1px -1px #ffffffb3,inset 0 0 6px #ffffff55;
+.case-cue canvas{filter:saturate(1.15)}
+.case-cue::before{
+ content:"";-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25);
 }
-.case-cue>span{position:relative;z-index:1;text-shadow:0 1px 3px #0008}
+.case-cue::after{
+ content:"";-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+ background:
+  radial-gradient(90% 105% at 15% 0%,#fff9,transparent 65%),
+  radial-gradient(70% 115% at 95% 100%,#e0cfff73,transparent 75%),
+  linear-gradient(115deg,#c3edff52,transparent 42%,#ffdcec38),
+  linear-gradient(180deg,#ffffff55,#ffffffaa 23%,#ffffffa6 76%,#ffffff50);
+ box-shadow:inset 0 0 0 1px #ffffff94,inset 1px 1.5px 1px #ffffffbf,inset -1px -1px 2px #e6ecff99,inset 0 0 7px #ffffff52;
+}
+.case-cue>span{position:relative;z-index:1}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
- .case-cue{background:#16171b;border:1px solid currentColor}
+ .case-cue{background:#f5f6ff;border:1px solid currentColor}
  .case-cue::before,.case-cue::after,.case-cue canvas{display:none}
 }
 @media(hover:hover) and (pointer:fine){

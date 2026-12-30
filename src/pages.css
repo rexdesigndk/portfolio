@@ -61,7 +61,7 @@ main,.panel,.choice{min-width:0;overflow-wrap:anywhere}
 .local-time i::after{height:10px;background:#ffc536;transform:rotate(var(--hour))}
 .pending{font:inherit;letter-spacing:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
 .projects article:is(.notified,:has(.pending:focus-visible)) .case-cue{opacity:1}
-.projects article:has(.pending:focus-visible) .case-cue{transform:translate(12px,12px)!important;background:#171717}
+.projects article:has(.pending:focus-visible) .case-cue{transform:translate(12px,12px)!important}
 .profile,body:has(.panel:not([hidden],[inert]) .bio) aside>h1{display:none}
 body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .profile{font-size:14px;line-height:1.5;color:#bbb;max-width:380px;margin-bottom:16px}

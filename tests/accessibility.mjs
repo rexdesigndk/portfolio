@@ -106,6 +106,36 @@ for(const width of [320,1440]){
  const lens=card.locator('.case-cue canvas')
  await lens.waitFor({state:'visible',timeout:5000})
  assert.ok(await lens.evaluate(c=>c.getContext('2d').getImageData(1,1,1,1).data[3]===255))
+ // Sample the frosted fill under the label at both ends of the luminance range.
+ for(const bg of ['black','white']){
+   const sample=await page.evaluateHandle(bg=>{
+     const node=document.createElement('div')
+     node.style.cssText='position:fixed;top:0;left:0;z-index:99999;padding:8px;background:'+bg
+     node.innerHTML='<span class="case-cue" style="position:relative;transform:none;opacity:1;transition:none;width:128px"></span>'
+     document.body.append(node)
+     return node
+   },bg)
+   const png=await sample.asElement().screenshot()
+   const ratio=await sample.evaluate(async(node,data)=>{
+     const img=new Image()
+     img.src='data:image/png;base64,'+data
+     await img.decode()
+     const ctx=document.createElement('canvas').getContext('2d')
+     ctx.drawImage(img,0,0,144,60)
+     const lum=rgb=>[.2126,.7152,.0722].reduce((sum,w,i)=>{
+       const v=rgb[i]/255
+       return sum+w*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+     },0)
+     const ink=lum(getComputedStyle(node.firstChild).color.match(/\d+/g))
+     let min=Infinity
+     for(let x=28;x<=116;x+=4)for(let y=23;y<=37;y+=2)
+       min=Math.min(min,(lum(ctx.getImageData(x,y,1,1).data)+.05)/(ink+.05))
+     node.remove()
+     return min
+   },png.toString('base64'))
+   console.log('Cue contrast',bg,ratio)
+   assert.ok(ratio>=4.5)
+ }
  await page.mouse.move(1,1)
  await lens.waitFor({state:'hidden',timeout:3000})
  await page.mouse.click(media.x+32,media.y+32)
