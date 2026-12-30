@@ -1,10 +1,10 @@
 export const projects = [
   ['Continia PartnerZone','I redesigned Continia PartnerZone to help new partners complete onboarding','Platforms','Daily active users grew from 200 to 660 (+230%). Onboarding completion rose 22%.','continia'],
-  ['Scankab','I redesigned project ordering for customers managing orders of different sizes','Platforms','Scankab customers can track all their orders in one dashboard.','scankab'],
-  ['Egeskov','I designed a mobile checkout for visitors buying tickets for a specific date','Web','Egeskov visitors choose their visit date before selecting tickets.','egeskov'],
-  ['Elektro Isola','I designed a pipe configurator to help customers specify complex orders','Tools','The configurator guides Elektro Isola customers through each requirement.','elektro'],
   ['Continia Price Calculator','I designed a calculator for partners comparing the cost of different licences','Tools','The tool shows how licence choices affect the total price.'],
+  ['Elektro Isola','I designed a pipe configurator to help customers specify complex orders','Tools','The configurator guides Elektro Isola customers through each requirement.','elektro'],
+  ['Scankab','I redesigned project ordering for customers managing orders of different sizes','Platforms','Scankab customers can track all their orders in one dashboard.','scankab'],
   ['MasterQMS','I redesigned a dashboard for quality teams who needed to see the cost of complaints','Platforms','MasterQMS brings complaints, nonconformities and costs into one view.'],
+  ['Egeskov','I designed a mobile checkout for visitors buying tickets for a specific date','Web','Egeskov visitors choose their visit date before selecting tickets.','egeskov'],
 ];
 const num = n=>String(n).padStart(2,'0');
 export function homepage(standalone=false,css,js,links={}){
