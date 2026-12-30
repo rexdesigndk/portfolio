@@ -19,9 +19,25 @@
         "second_label": "Increase in onboarding completion."
       },
       {
+        "component": "case_facts",
+        "lines": "Role | Senior Product Designer\nIndustry | B2B SaaS\nScope | Research, information architecture and UI design"
+      },
+      {
+        "component": "case_steps",
+        "heading": "Where partners got stuck",
+        "lines": "Partners had to search across the portal to find demos, prices and customer information.\nMissing details on applications meant the team had to finish setting up accounts manually.\nPartner managers needed a clearer way to review access requests and employee transfers."
+      },
+      {
         "component": "narrative",
         "heading": "Who used the portal?",
         "text": "I interviewed people in sales, marketing, consulting and management. Each role came to the portal for different tasks, from finding marketing materials to managing customer licences."
+      },
+      {
+        "component": "case_compare",
+        "left_heading": "Marketing teams",
+        "left_text": "Marketing teams came for campaign assets. They needed filters to narrow down the files in the download centre.",
+        "right_heading": "Consultants",
+        "right_text": "Consultants needed to check what a customer could access and when their licence would renew."
       },
       {
         "component": "narrative",
@@ -33,6 +49,21 @@
         "asset": "./covers/continia.mp4",
         "alt": "Continia design and portal walkthrough",
         "caption": "A look at the visual identity and portal screens."
+      },
+      {
+        "component": "case_chapter",
+        "heading": "Making employee transfers easier",
+        "text": "When two companies merged, employees needed a way to move their accounts. I designed a flow that let them request the transfer themselves. I tested key tasks with wireframes and prototypes, then refined the flows using feedback."
+      },
+      {
+        "component": "case_metric",
+        "value": "50%",
+        "label": "Fewer steps on several key pages after the redesign."
+      },
+      {
+        "component": "case_findings",
+        "heading": "What I took away",
+        "lines": "Organise the portal around the tasks partners recognise.\nInterview people in different roles before deciding what belongs on a shared screen.\nLeave room for new tasks without making everyday ones harder to find."
       }
     ]
   }

@@ -13,7 +13,22 @@ const half=html=>'<div class="span-2 mobile-full">'+html+'</div>';
 const row=(a,b)=>'<section class="grid-4">'+half(a)+half(b)+'</section>';
 const copy=b=>'<p>'+escape(b.text)+'</p>';
 const stat=(value,label)=>'<div class="stat"><strong>'+escape(value)+'</strong><p>'+escape(label)+'</p></div>';
+const lines=b=>String(b.lines||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
+const heading=b=>b.heading?'<h2>'+escape(b.heading)+'</h2>':''
+const list=tag=>b=>'<section class="case-list">'+heading(b)+'<'+tag+'>'+lines(b).map(line=>'<li>'+escape(line)+'</li>').join('')+'</'+tag+'></section>'
 const blocks={
+  case_chapter:b=>'<section class="chapter">'+heading(b)+copy(b)+'</section>',
+  case_steps:list('ol'),
+  case_findings:list('ul'),
+  case_quote:b=>'<figure class="case-quote"><blockquote>'+escape(b.text)+'</blockquote>'+(b.credit?'<figcaption>'+escape(b.credit)+'</figcaption>':'')+'</figure>',
+  case_facts:b=>'<dl class="case-facts">'+lines(b).map(line=>{
+    const [label,...detail]=line.split('|')
+    return '<div><dt>'+escape(label.trim())+'</dt><dd>'+escape(detail.join('|').trim())+'</dd></div>'
+  }).join('')+'</dl>',
+  case_compare:b=>'<div class="comparison">'+['left','right'].map(k=>'<section><h2>'+escape(b[k+'_heading'])+'</h2><p>'+escape(b[k+'_text'])+'</p></section>').join('')+'</div>',
+  case_gallery:b=>'<div class="gallery '+(['wide','tall','three','stack'].includes(b.layout)?b.layout:'even')+'">'+(b.items||[]).map(figure).join('')+'</div>',
+  case_media_left:b=>row(figure(b),heading(b)+copy(b)),
+  case_metric:b=>'<div class="highlight">'+stat(b.value,b.label)+'</div>',
   narrative:b=>row('<h2>'+escape(b.heading)+'</h2>',copy(b)),
   media:figure,
   pair:b=>{

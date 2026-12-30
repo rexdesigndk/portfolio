@@ -1,0 +1,21 @@
+name: Install Storyblok case blocks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/case-blocks.mjs']
+permissions:
+  contents: read
+concurrency: storyblok-continia-import
+jobs:
+  install:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/case-blocks.mjs
+        env:
+          STORYBLOK_MANAGEMENT_TOKEN: ${{ secrets.STORYBLOK_MANAGEMENT_TOKEN }}

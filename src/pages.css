@@ -102,3 +102,28 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .case-results p{font-size:14px;line-height:1.4}
 @media(min-width:700px) and (max-width:1100px){.case-sidebar{position:static}}
 @media(max-width:699px){.case-summary .back{margin-bottom:8px}.case-summary h2{margin-top:20px}.case-summary{max-width:none}}
+
+.case :is(.gallery,.comparison,.case-facts,.case-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);margin:0;align-items:start}
+.case .gallery.wide{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.case .gallery.tall{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.case .gallery.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.case .gallery.stack{grid-template-columns:1fr}
+.case .gallery:not(.stack,.three)>figure:last-child:nth-child(odd){grid-column:1/-1}
+.case > :is(.gallery,.pair,figure):has(+ :is(.gallery,.pair,figure)){margin-bottom:calc(16px - var(--space-64))}
+.case .case-facts{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.case-facts div,.comparison section,.case .highlight{border-top:1px solid #383838;padding-top:16px}
+.case-facts dt{color:#aaa;font-size:13px}
+.case-facts dd{margin:6px 0 0;font-size:16px}
+.case :is(.chapter h2,blockquote){font:500 clamp(23px,2.4vw,38px)/1.2 var(--heading);letter-spacing:-.03em;max-width:34ch;margin:0}
+.case :is(.chapter,.comparison) p{margin-top:12px}
+.case-list :is(ol,ul){margin:0;padding-left:1.5em;color:#ccc;font-size:15px;line-height:1.55}
+.case-list li+li{margin-top:16px}
+.case-list li::marker{color:white;font-weight:600}
+.case-list ol{list-style-type:decimal-leading-zero}
+.case .case-quote{padding:clamp(20px,4vw,64px);background:#141414;border-radius:8px}
+.case .case-quote figcaption{margin-top:20px}
+.case .highlight strong{font-size:clamp(40px,6vw,88px)}
+@media(max-width:699px){
+ .case :is(.gallery.gallery,.comparison,.case-list){grid-template-columns:1fr}
+ .case > :is(.gallery,.pair,figure):has(+ :is(.gallery,.pair,figure)){margin-bottom:-16px}
+}
