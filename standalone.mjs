@@ -47,6 +47,7 @@ if(cases.has(page)){
    .replace(/<meta name="description".*?>/,()=>'<meta name="description" content="'+c.description+'">'+(page.startsWith('preview-')?'<meta name="robots" content="noindex">':''))
    .replace('<aside aria-label="Jesper Rex">','<aside class="case-sidebar" aria-label="Case study overview">')
    .replace(/<h1>.*?<\/h1>/,()=>c.sidebar)
+   .replace(/<nav class="social"[^]*?<\/nav>/,'')
    .replace(/<\/header>[^]*?<\/main>/,()=>'</header>'+c.html+'</main>')
    .replace(read('navigation.js'),'');
 }else if(page!=='privacy'){

@@ -4,7 +4,7 @@
   "content": {
     "component": "case_study",
     "title": "Improving adoption of Continia’s partner portal",
-    "summary": "At Ecreo, I led UX and UI design for PartnerZone, from onboarding new partners to managing customer licences.",
+    "summary": "At Ecreo, I led the UX and UI redesign of Continia’s partner portal. I focused on how partners get started, manage customers and find the resources they need.",
     "body": [
       {
         "component": "media",
@@ -16,33 +16,87 @@
         "value": "+230%",
         "label": "Daily active users rose from 200 to 660 after launch.",
         "second_value": "+22%",
-        "second_label": "Increase in onboarding completion."
+        "second_label": "Increase in onboarding completion for partners and employees."
       },
       {
         "component": "case_facts",
-        "lines": "Role | Senior Product Designer\nIndustry | B2B SaaS\nScope | Research, information architecture and UI design"
+        "lines": "Company | Continia\nIndustry | B2B SaaS\nRole | Senior Product Designer\nScope | Research, information architecture, UX and UI design",
+        "website": "https://www.continia.com/"
+      },
+      {
+        "component": "narrative",
+        "heading": "A portal that had outgrown its navigation",
+        "text": "More than 10,000 people used PartnerZone each month. As Continia grew, the legacy portal became harder to navigate. A consultant checking a customer’s licence and a marketer looking for campaign materials had to find their way through the same expanding set of tools."
       },
       {
         "component": "case_steps",
-        "heading": "Where partners got stuck",
-        "lines": "Partners had to search across the portal to find demos, prices and customer information.\nMissing details on applications meant the team had to finish setting up accounts manually.\nPartner managers needed a clearer way to review access requests and employee transfers."
+        "heading": "Three challenges",
+        "lines": "Partners struggled to find customer records, product demos and pricing information.\nApplications left out details needed to set up an account automatically. Staff had to fill in the gaps.\nPartner managers needed to see which applications were complete, review employee transfers and manage roles and permissions."
+      },
+      {
+        "component": "case_gallery",
+        "layout": "even",
+        "items": [
+          {
+            "component": "media",
+            "alt": "Partner navigation"
+          },
+          {
+            "component": "media",
+            "alt": "Onboarding flow"
+          }
+        ]
       },
       {
         "component": "narrative",
-        "heading": "Who used the portal?",
-        "text": "I interviewed people in sales, marketing, consulting and management. Each role came to the portal for different tasks, from finding marketing materials to managing customer licences."
+        "heading": "Interviews and workshop",
+        "text": "I interviewed external partners, service partners and Continia’s internal teams. In the workshop, I grouped what I heard into five themes. Two concerned sales: what partners needed to know about a sale and why some opportunities never converted. The other three covered partner satisfaction, upgrades and new features, and translation."
       },
       {
         "component": "case_compare",
-        "left_heading": "Marketing teams",
-        "left_text": "Marketing teams came for campaign assets. They needed filters to narrow down the files in the download centre.",
-        "right_heading": "Consultants",
-        "right_text": "Consultants needed to check what a customer could access and when their licence would renew."
+        "left_heading": "Marketing teams needed better filters",
+        "left_text": "I added filters to the marketing library and download centre so teams could narrow down the resources they needed for a campaign.",
+        "right_heading": "Consultants needed more detail",
+        "right_text": "I brought customer access, licence status, quantity and renewal dates into one table. Consultants could check a customer’s setup without moving between pages."
+      },
+      {
+        "component": "case_gallery",
+        "layout": "wide",
+        "items": [
+          {
+            "component": "media",
+            "alt": "Licence manager"
+          },
+          {
+            "component": "media",
+            "alt": "Download filters"
+          }
+        ]
+      },
+      {
+        "component": "case_findings",
+        "heading": "How the research changed the portal",
+        "lines": "Partners relied on their contact at Continia. I added a partner manager widget so they could find that person directly.\nWhen companies merged, staff needed to move between organisations. I designed a way for employees to request their own transfer, reducing manual work for managers.\nI revised the registration steps to collect the information Continia needed to automate account setup."
       },
       {
         "component": "narrative",
-        "heading": "Managing licences",
-        "text": "I designed the licence manager so partners could check a customer’s access, licence status, quantity and renewal date in one table."
+        "heading": "Testing the workflows",
+        "text": "I used wireframes and interactive prototypes to test key tasks. Feedback helped me refine how partners moved through registration, found customer details and managed licences before handoff."
+      },
+      {
+        "component": "case_gallery",
+        "layout": "stack",
+        "items": [
+          {
+            "component": "media",
+            "alt": "Wireframes and prototype testing"
+          }
+        ]
+      },
+      {
+        "component": "narrative",
+        "heading": "The redesigned PartnerZone",
+        "text": "The new structure follows the work people come to do. Partners can get started, manage customers and find resources. Managers can review applications, track completion and handle changes to employee access."
       },
       {
         "component": "media",
@@ -51,19 +105,19 @@
         "caption": "A look at the visual identity and portal screens."
       },
       {
-        "component": "case_chapter",
-        "heading": "Making employee transfers easier",
-        "text": "When two companies merged, employees needed a way to move their accounts. I designed a flow that let them request the transfer themselves. I tested key tasks with wireframes and prototypes, then refined the flows using feedback."
-      },
-      {
         "component": "case_metric",
         "value": "50%",
-        "label": "Fewer steps on several key pages after the redesign."
+        "label": "Fewer steps on several key pages, reducing the number of clicks needed to finish common tasks."
       },
       {
-        "component": "case_findings",
-        "heading": "What I took away",
-        "lines": "Organise the portal around the tasks partners recognise.\nInterview people in different roles before deciding what belongs on a shared screen.\nLeave room for new tasks without making everyday ones harder to find."
+        "component": "narrative",
+        "heading": "What changed after launch",
+        "text": "Daily active users grew from 200 to 660, a 230% increase. Onboarding completion rose 22% across partners and employees. Collecting the right information up front also meant less manual follow-up for Continia’s team."
+      },
+      {
+        "component": "case_steps",
+        "heading": "Three lessons I took away",
+        "lines": "Start with the task. Reorganising the portal around partner workflows made it easier to navigate than following Continia’s internal structure.\nTalk to people in different roles. A marketer and a consultant can share a portal while seeing different levels of detail.\nPlan for growth in the navigation. Each new feature needs a place that keeps everyday tasks easy to find."
       }
     ]
   }

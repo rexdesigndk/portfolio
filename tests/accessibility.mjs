@@ -28,6 +28,8 @@ for(const width of [320,1440]){
    await scan(path||'work')
    if(path.startsWith('cases/')){
      const summary=page.locator('aside .case-summary')
+     assert.equal(await page.locator('aside .social').count(),0)
+     assert.equal(await page.locator('.case .media-slot').count(),5)
      assert.equal(await summary.locator('h1').count(),1)
      assert.ok(await summary.locator('.case-intro').innerText())
      assert.equal(await summary.locator('.stat').count(),2)
