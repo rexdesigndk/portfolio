@@ -137,3 +137,5 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .case .gallery.wide .media-slot:nth-child(even){aspect-ratio:auto;align-self:stretch}
 @media(max-width:699px){.case .gallery.wide .media-slot:nth-child(even){aspect-ratio:1.6}}
 .case-facts a{color:inherit;text-underline-offset:4px}
+
+.case > :is(figure,.gallery,.pair):first-child + .case-facts{margin-top:calc(clamp(24px,3vw,32px) - var(--section-space))}
