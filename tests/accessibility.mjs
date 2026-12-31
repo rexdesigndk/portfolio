@@ -41,6 +41,7 @@ for(const width of [320,1440]){
        return images.length===5 && images.every(img=>img.naturalWidth && img.alt && img.clientWidth<=innerWidth)
      }))
      assert.equal(await summary.locator('h1').count(),1)
+     assert.equal(await summary.locator('h1').evaluate(el=>getComputedStyle(el).fontSize),width<700?'24px':'32px')
      assert.ok(await summary.locator('.case-intro').innerText())
      assert.equal(await summary.locator('.project-name').count(),0)
      assert.equal(await summary.locator('.case-intro').evaluate(el=>getComputedStyle(el).fontSize),'14px')

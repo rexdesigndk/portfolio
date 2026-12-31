@@ -159,3 +159,5 @@ aside>h1 strong{font-weight:inherit}
  .case-sidebar ~ main header .links{display:none}
  .case-sidebar ~ main header{margin-bottom:0}
 }
+
+@media(max-width:699px){.case-summary h1{font-size:24px}}
