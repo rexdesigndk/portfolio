@@ -69,7 +69,7 @@ main,.panel,.choice{min-width:0;overflow-wrap:anywhere}
 .pending{font:inherit;letter-spacing:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
 .projects article:is(.notified,:has(.pending:focus-visible)) .case-cue{opacity:1}
 .projects article:has(.pending:focus-visible) .case-cue{transform:translate(12px,12px)!important}
-.profile,body:has(.panel:not([hidden],[inert]) .bio) aside>:is(h1,.work-intro){display:none}
+.profile,body:has(.panel:not([hidden],[inert]) .bio) aside>.work-intro{display:none}
 body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .profile{font-size:14px;line-height:1.5;color:#bbb;max-width:380px;margin-bottom:16px}
 .identity{display:flex;align-items:center;gap:16px}
@@ -169,6 +169,5 @@ aside>h1 strong,.story.bio .lead strong{font-weight:inherit}
 
 @media(max-width:699px){header .links{padding-top:var(--space-16)}}
 
-aside>h1{color:var(--headline)}
-.work-intro p{font-size:16px;line-height:1.5;color:#bbb;margin:0 0 16px;max-width:40ch}
-.work-intro strong{font-weight:500;color:var(--headline)}
+aside>.work-intro{color:#aaa}
+.work-intro strong{color:var(--headline)}

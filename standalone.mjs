@@ -46,7 +46,7 @@ if(cases.has(page)){
  html=html.replace(/<title>.*?<\/title>/,()=>'<title>'+c.title+' | Jesper Rex</title>')
    .replace(/<meta name="description".*?>/,()=>'<meta name="description" content="'+c.description+'">'+(page.startsWith('preview-')?'<meta name="robots" content="noindex">':''))
    .replace('<aside aria-label="Jesper Rex">','<aside class="case-sidebar" aria-label="Case study overview">')
-   .replace(/<h1>.*?<\/h1><div class="work-intro">.*?<\/div>/,()=>c.sidebar)
+   .replace(/<h1 class="work-intro">.*?<\/h1>/,()=>c.sidebar)
    .replace(/<nav class="social"[^]*?<\/nav>/,'')
    .replace(/<\/header>[^]*?<\/main>/,()=>'</header>'+c.html+'</main>')
    .replace(read('navigation.js'),'');
@@ -62,7 +62,7 @@ if(cases.has(page)){
  html=html.replace('</body>','<script>'+read('switch.js')+'</script></body>');
 }else{
  const title=page==='about'?'About me':'Privacy policy';
- html=html.replace(/<title>.*?<\/title>/,'<title>'+title+' | Jesper Rex</title>').replace(/<h1>.*?<\/h1><div class="work-intro">.*?<\/div>/,'<p class="role">Senior Product Designer</p>').replace(/<\/header>[^]*?<\/main>/,'</header><div class="story"><h1>'+title+'</h1>'+read(page+'.html')+'</div></main>').replace(read('navigation.js'),'');
+ html=html.replace(/<title>.*?<\/title>/,'<title>'+title+' | Jesper Rex</title>').replace(/<h1 class="work-intro">.*?<\/h1>/,'<p class="role">Senior Product Designer</p>').replace(/<\/header>[^]*?<\/main>/,'</header><div class="story"><h1>'+title+'</h1>'+read(page+'.html')+'</div></main>').replace(read('navigation.js'),'');
 }
 html=html.replace('href="./'+(home?'':page+'.html')+'">'+(home?'Work':page==='about'?'About me':'Privacy policy'), 'aria-current="page" $&');
 html=html.replace('</header>','</header><div id="content" tabindex="-1">').replace('</main>','</div></main>')

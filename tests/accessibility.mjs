@@ -27,7 +27,7 @@ for(const width of [320,1440]){
    await go(path)
    await scan(path||'work')
    assert.equal(await page.locator('.work-intro').isVisible(),path==='')
-   if(!path)assert.equal(await page.locator('aside>h1').innerText(),'I turn complexity into clarity.')
+   if(!path)assert.match(await page.locator('aside>h1.work-intro').innerText(),/Senior Product Designer.*8\s+years.*complex B2B products.*200 to 660 daily active users \(\+230%\)/)
    check(await page.locator('img,video,.case-media,.frame,.media-slot').evaluateAll(nodes=>
      nodes.every(node=>getComputedStyle(node).borderRadius==='8px')
    ),path+' media corners')
