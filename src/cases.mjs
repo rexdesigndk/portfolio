@@ -24,7 +24,7 @@ const blocks={
   case_quote:b=>'<figure class="case-quote"><blockquote>'+escape(b.text)+'</blockquote>'+(b.credit?'<figcaption>'+escape(b.credit)+'</figcaption>':'')+'</figure>',
   case_facts:b=>'<dl class="case-facts">'+lines(b).map(line=>{
     const [label,...detail]=line.split('|')
-    return '<div><dt>'+escape(label.trim())+'</dt><dd>'+(b.website==='https://www.continia.com/'&&label.trim()==='Company'?'<a href="https://www.continia.com/">'+escape(detail.join('|').trim())+'</a>':escape(detail.join('|').trim()))+'</dd></div>'
+    return '<div><dt>'+escape(label.trim())+'</dt><dd>'+(b.website==='https://www.continia.com/'&&label.trim()==='Company'?'<a href="https://www.continia.com/" target="_blank" rel="noopener noreferrer" aria-label="Continia (opens in a new tab or window)">'+escape(detail.join('|').trim())+'</a>':escape(detail.join('|').trim()))+'</dd></div>'
   }).join('')+'</dl>',
   case_compare:b=>'<div class="comparison">'+['left','right'].map(k=>'<section><h2>'+escape(b[k+'_heading'])+'</h2><p>'+escape(b[k+'_text'])+'</p></section>').join('')+'</div>',
   case_gallery:b=>'<div class="gallery '+(['wide','tall','three','stack'].includes(b.layout)?b.layout:'even')+'">'+(b.items||[]).map(figure).join('')+'</div>',
