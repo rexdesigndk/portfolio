@@ -34,23 +34,14 @@
         "lines": "Partners struggled to find customer records, product demos and pricing information.\nApplications left out details needed to set up an account automatically. Staff had to fill in the gaps.\nPartner managers needed to see which applications were complete, review employee transfers and manage roles and permissions."
       },
       {
-        "component": "case_gallery",
-        "layout": "even",
-        "items": [
-          {
-            "component": "media",
-            "alt": "Partner navigation"
-          },
-          {
-            "component": "media",
-            "alt": "Onboarding flow"
-          }
-        ]
-      },
-      {
         "component": "narrative",
         "heading": "Interviews and workshop",
         "text": "I interviewed external partners, service partners and Continia’s internal teams. In the workshop, I grouped what I heard into five themes. Two concerned sales: what partners needed to know about a sale and why some opportunities never converted. The other three covered partner satisfaction, upgrades and new features, and translation."
+      },
+      {
+        "component": "media",
+        "asset": "./covers/continia-research.webp",
+        "alt": "Colour-coded partner interview notes alongside the Download Center design."
       },
       {
         "component": "case_compare",
@@ -60,18 +51,9 @@
         "right_text": "I brought customer access, licence status, quantity and renewal dates into one table. Consultants could check a customer’s setup without moving between pages."
       },
       {
-        "component": "case_gallery",
-        "layout": "wide",
-        "items": [
-          {
-            "component": "media",
-            "alt": "Licence manager"
-          },
-          {
-            "component": "media",
-            "alt": "Download filters"
-          }
-        ]
+        "component": "media",
+        "asset": "./covers/continia-wireframes.webp",
+        "alt": "Wireframes for filtering downloads, browsing marketing resources and managing licences."
       },
       {
         "component": "case_findings",
@@ -79,24 +61,35 @@
         "lines": "Partners relied on their contact at Continia. I added a partner manager widget so they could find that person directly.\nWhen companies merged, staff needed to move between organisations. I designed a way for employees to request their own transfer, reducing manual work for managers.\nI revised the registration steps to collect the information Continia needed to automate account setup."
       },
       {
-        "component": "narrative",
-        "heading": "Testing the workflows",
-        "text": "I used wireframes and interactive prototypes to test key tasks. Feedback helped me refine how partners moved through registration, found customer details and managed licences before handoff."
-      },
-      {
         "component": "case_gallery",
-        "layout": "stack",
+        "layout": "even",
         "items": [
           {
             "component": "media",
-            "alt": "Wireframes and prototype testing"
+            "asset": "./covers/continia-registration.webp",
+            "alt": "PartnerZone registration, partner application and employee transfer forms."
+          },
+          {
+            "component": "media",
+            "asset": "./covers/continia-user-management.webp",
+            "alt": "Partner manager view showing user transfers, pending applications, roles and permissions."
           }
         ]
       },
       {
         "component": "narrative",
+        "heading": "Testing the workflows",
+        "text": "I used wireframes and interactive prototypes to test key tasks. Feedback helped me refine how partners moved through registration, found customer details and managed licences before handoff."
+      },
+      {
+        "component": "narrative",
         "heading": "The redesigned PartnerZone",
         "text": "The new structure follows the work people come to do. Partners can get started, manage customers and find resources. Managers can review applications, track completion and handle changes to employee access."
+      },
+      {
+        "component": "media",
+        "asset": "./covers/continia-portal-overview.webp",
+        "alt": "Redesigned PartnerZone dashboard, demo environments, downloads, marketing materials and service partner directory."
       },
       {
         "component": "media",

@@ -32,7 +32,11 @@ for(const width of [320,1440]){
    if(path.startsWith('cases/')){
      const summary=page.locator('aside .case-summary')
      assert.equal(await page.locator('aside .social').count(),0)
-     assert.equal(await page.locator('.case .media-slot').count(),5)
+     assert.equal(await page.locator('.case .media-slot').count(),0)
+     assert.ok(await page.locator('.case img[src*="covers/continia-"]').evaluateAll(async images=>{
+       await Promise.all(images.map(img=>{img.loading='eager';return img.decode()}))
+       return images.length===5 && images.every(img=>img.naturalWidth && img.alt && img.clientWidth<=innerWidth)
+     }))
      assert.equal(await summary.locator('h1').count(),1)
      assert.ok(await summary.locator('.case-intro').innerText())
      assert.equal(await summary.locator('.project-name').count(),0)
