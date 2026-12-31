@@ -26,6 +26,8 @@ for(const width of [320,1440]){
  for(const path of ['','about.html','privacy.html','cases/continia-partnerzone/']){
    await go(path)
    await scan(path||'work')
+   assert.equal(await page.locator('.work-intro').isVisible(),path==='')
+   if(!path)assert.equal(await page.locator('aside>h1').innerText(),'I turn complexity into clarity.')
    check(await page.locator('img,video,.case-media,.frame,.media-slot').evaluateAll(nodes=>
      nodes.every(node=>getComputedStyle(node).borderRadius==='8px')
    ),path+' media corners')
