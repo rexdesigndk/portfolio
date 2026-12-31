@@ -153,6 +153,11 @@ for(const width of [320,1440]){
  await page.goBack()
  await page.locator('.read-case').first().press('Enter')
  await page.waitForURL('**/preview-continia.html',{timeout:4000})
+ await page.setViewportSize({width:2560,height:1440})
+ const article=await page.locator('.case').boundingBox()
+ const container=await page.locator('#content').boundingBox()
+ assert.equal(article.width,960)
+ assert.ok(Math.abs(article.x-container.x-(container.width-article.width)/2)<1)
  console.log('PASS card, pause target and keyboard',width)
  await page.close()
 }
