@@ -190,7 +190,8 @@ aside p{font-size:14px;color:var(--grey-200)}aside p a{color:var(--grey-25)}
 
 .read-case{display:block;text-decoration:none}
 .read-case:hover{text-decoration:none}
-.case{width:100%;max-width:960px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr);--section-space:clamp(96px,8vw,144px);--media-space:clamp(28px,2.5vw,44px);gap:var(--section-space);overflow-wrap:anywhere}
+.case,.story.bio{width:100%;max-width:960px;margin-inline:auto}
+.case{display:grid;grid-template-columns:minmax(0,1fr);--section-space:clamp(96px,8vw,144px);--media-space:clamp(28px,2.5vw,44px);gap:var(--section-space);overflow-wrap:anywhere}
 .case h2{font-size:18px;letter-spacing:-.025em}
 .case p{font-size:15px;line-height:1.55;color:var(--grey-200);max-width:60ch;margin:0;white-space:pre-line}
 .case :is(ol,ul,figcaption){max-width:60ch}
