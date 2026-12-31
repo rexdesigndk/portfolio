@@ -65,7 +65,19 @@ p{margin:0 0 var(--space-16);text-wrap:pretty}
 
 
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-24)}
-.connect{text-decoration:none;background:var(--ink);color:var(--grey-950);border-radius:6px;padding:0 var(--space-16);min-height:44px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:var(--space-8)}
+.contact{position:relative;z-index:8}
+.connect,#contact-options button{background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;min-height:44px}
+.connect{font-weight:500;color:#fafafa;border-radius:6px}
+.connect:is(:hover,[aria-expanded=true]){color:#ccc}
+#contact-options{position:absolute;top:100%;right:0;width:min(220px,calc(100vw - 32px));padding:6px;border-radius:18px;font-size:14px}
+#contact-options :is(a,button){display:flex;width:100%;align-items:center;padding:0 12px;min-height:44px;text-decoration:none;color:inherit;border-radius:12px}
+#contact-options button{border-top:1px solid #ffffff29}
+#contact-options :is(a,button):is(:hover,:focus-visible){background:#0003}
+#contact-options input{width:100%;font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ #contact-options:not([hidden]){transform-origin:top right;animation:contact-open .16s ease-out}
+}
+@keyframes contact-open{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
 
 .projects{--column-gap:32px;--row-gap:56px}
 @media(max-width:699px){.projects{--row-gap:44px}}
@@ -98,7 +110,7 @@ button.preview{position:absolute;z-index:3;right:12px;bottom:12px;display:grid;p
  content:"";-webkit-backdrop-filter:blur(7px) saturate(1.15);backdrop-filter:blur(7px) saturate(1.15);
 }
 .case-cue::after{content:""}
-.case-cue::after,.preview span{
+.case-cue::after,.preview span,#contact-options{
  color:white;
  -webkit-backdrop-filter:blur(5px) saturate(1.05);backdrop-filter:blur(5px) saturate(1.05);
  background:linear-gradient(155deg,rgba(24,25,30,.64),rgba(14,15,19,.66) 52%,rgba(6,7,10,.72));
@@ -106,7 +118,7 @@ button.preview{position:absolute;z-index:3;right:12px;bottom:12px;display:grid;p
 }
 .case-cue>span{position:relative;z-index:1}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
- .case-cue,.preview span{background:#191a1d;border:1px solid currentColor;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .case-cue,.preview span,#contact-options{background:#191a1d;border:1px solid currentColor;backdrop-filter:none;-webkit-backdrop-filter:none}
  .case-cue::before,.case-cue::after,.case-cue canvas{display:none}
 }
 @media(hover:hover) and (pointer:fine){
@@ -136,7 +148,7 @@ a:hover{text-decoration:underline}
   aside{position:static;width:100%;margin-bottom:var(--space-16)}
   aside p{max-width:42ch;margin-bottom:var(--space-16)}
   .brand{margin-bottom:var(--space-24)}
-  .connect{position:absolute;top:var(--space-16);right:var(--mobile-gutter)}
+  .contact{position:absolute;top:var(--space-16);right:var(--mobile-gutter)}
 
 }
 
@@ -173,28 +185,8 @@ aside p{font-size:14px;color:var(--grey-200)}aside p a{color:var(--grey-25)}
 @media(max-width:699px){.facts{margin-top:var(--space-16)}}
 
 
-.connect svg{width:12px;height:12px}
-@media(max-width:360px){.connect{padding-inline:8px;gap:4px}.brand{gap:4px;font-size:11px}}
 
-a.connect, a.connect:hover, a.connect:focus, a.connect:active {
-  text-decoration:none;
-  cursor:pointer;
-  touch-action:manipulation;
-}
-@media (hover:hover) {
-  a.connect:hover {background:var(--grey-100)}
-  a.connect:hover svg {transform:translate(2px,-2px)}
-}
-a.connect:focus-visible {outline:2px solid var(--grey-100);outline-offset:4px}
-a.connect:active {background:var(--grey-300)}
-@media (prefers-reduced-motion:no-preference) {
-  a.connect {transition:background-color 150ms ease, transform 100ms ease}
-  a.connect svg {transition:transform 150ms ease}
-  a.connect:active {transform:scale(.97)}
-}
-@media (prefers-reduced-motion:reduce) {
-  a.connect:hover svg {transform:none}
-}
+@media(max-width:360px){.brand{gap:4px;font-size:11px}}
 
 .read-case{display:block;text-decoration:none}
 .read-case:hover{text-decoration:none}
@@ -210,7 +202,7 @@ a.connect:active {background:var(--grey-300)}
 @media(max-width:699px){.case{--section-space:64px;--media-space:24px}}
 
 aside{overflow-wrap:anywhere}
-@media(max-width:380px){.connect{font-size:11px;gap:4px;padding-inline:8px}}
+
 @media(min-width:700px) and (max-width:1100px){aside .legal{font-size:11px;column-gap:10px}}
 @media(min-width:700px) and (max-height:820px){aside{position:static}}
-@media(max-width:350px){.connect svg{display:none}.connect{padding-inline:6px;letter-spacing:-.04em}}
+

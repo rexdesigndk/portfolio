@@ -68,7 +68,7 @@ html=html.replace('href="./'+(home?'':page+'.html')+'">'+(home?'Work':page==='ab
 html=html.replace('</header>','</header><div id="content" tabindex="-1">').replace('</main>','</div></main>')
 const footer=html.match(/<div class="legal">.*?<\/div>/)[0];
 html=html.replace('</main>','</main><footer>'+footer+'</footer>');
-html=html.replace('</body>',banner+'<script>'+read('clock.js')+'</script><script>'+read('consent.js')+'</script></body>')
+html=html.replace('</body>',banner+'<script>'+read('contact.js')+'</script><script>'+read('clock.js')+'</script><script>'+read('consent.js')+'</script></body>')
 writeFileSync('dist/'+page+'.html',html)
 const slug=page==='preview-continia'?'continia-partnerzone':page.slice(5)
 if(page==='index'||page==='about'||cases.has(page)){

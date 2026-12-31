@@ -1,7 +1,7 @@
 (()=>{
  const links=[...document.querySelectorAll('.links a')];
  const panels=[...document.querySelectorAll('.panel')];
- const titles=['Jesper Rex Rørkær · Senior Product Designer | B2B SaaS','About me | Jesper Rex'];
+ const titles=['Jesper Rex Rørkær · Senior Product Designer | B2B','About me | Jesper Rex'];
  let current=panels.findIndex(p=>!p.hidden);
  function show(next){
    if(next===current)return;
