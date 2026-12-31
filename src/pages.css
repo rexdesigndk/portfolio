@@ -10,7 +10,7 @@
 @media(prefers-reduced-motion:no-preference){.links a{transition:background-color .15s,color .15s}}
 .legal{color:var(--grey-300);font-size:13px}
 .settings{background:none;color:inherit;padding:0;border:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit}
-.story{max-width:660px;color:var(--grey-200);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+.story{color:var(--grey-200);font-size:15px;line-height:1.6;overflow-wrap:anywhere}
 .story h1,.story .about-title{border:0;padding:0;font-size:clamp(21px,1.9vw,28px);letter-spacing:-.04em;line-height:1.1;margin:0 0 24px;color:var(--headline)}
 .story .lead{font-size:clamp(17px,1.8vw,20px);line-height:1.45}
 .story :is(h2,h3){margin:40px 0 12px;border-top:1px solid var(--grey-700);padding-top:16px}
@@ -80,7 +80,7 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .profile dl{display:grid;grid-template-columns:1fr auto;gap:6px}
 .profile dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 
-.bio p{max-width:60ch}
+.story :is(p,ul,ol){max-width:60ch}
 .personal,.travel>div,.phones{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .personal{row-gap:36px}
 .personal section{display:flex;flex-direction:column;min-width:0}
