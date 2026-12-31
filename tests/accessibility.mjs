@@ -31,6 +31,9 @@ for(const width of [320,1440]){
    ),path+' media corners')
    if(path.startsWith('cases/')){
      const summary=page.locator('aside .case-summary')
+     assert.equal(await page.locator('header .links').isVisible(),width>=700)
+     assert.ok(await page.locator('header .connect').isVisible())
+     assert.ok(await summary.locator('.back').isVisible())
      assert.equal(await page.locator('aside .social').count(),0)
      assert.equal(await page.locator('.case .media-slot').count(),0)
      assert.ok(await page.locator('.case img[src*="covers/continia-"]').evaluateAll(async images=>{

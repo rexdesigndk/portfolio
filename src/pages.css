@@ -154,3 +154,8 @@ aside>h1 strong{font-weight:inherit}
 @media(min-width:700px) and (max-width:1199px),(min-width:700px) and (max-height:980px){
  body:has(.projects:not([hidden])) aside:has(>h1){position:static}
 }
+
+@media(max-width:699px){
+ .case-sidebar ~ main header .links{display:none}
+ .case-sidebar ~ main header{margin-bottom:0}
+}
