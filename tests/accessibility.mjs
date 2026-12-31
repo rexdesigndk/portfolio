@@ -66,6 +66,8 @@ for(const width of [320,1440]){
  await go('')
  await page.locator('.projects img[src$="egeskov-mobile.webp"]').evaluate(img=>{img.loading='eager';return img.decode()})
  assert.deepEqual(await page.locator('.projects button.preview').evaluateAll(nodes=>nodes.map(n=>n.dataset.name)),['Continia PartnerZone','Scankab'])
+ assert.equal(await page.locator('.projects article p').count(),0)
+ assert.ok(await page.locator('.projects h3').evaluateAll(nodes=>nodes.length>=6&&nodes.every(el=>getComputedStyle(el).fontSize==='16px')))
  const trigger=page.locator('.connect'), options=page.locator('#contact-options')
  await page.evaluate(()=>document.fonts.ready)
  const emailBox=await trigger.boundingBox(),logoBox=await page.locator('.brand').boundingBox()

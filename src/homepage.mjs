@@ -1,10 +1,10 @@
 export const projects = [
-  ['Continia PartnerZone','I redesigned Continia PartnerZone to help new partners complete onboarding','Platforms','Daily active users grew from 200 to 660 (+230%). Onboarding completion rose 22%.','continia'],
-  ['Continia Price Calculator','I designed a calculator for partners comparing the cost of different licences','Tools','The tool shows how licence choices affect the total price.'],
-  ['Elektro Isola','I designed a pipe configurator to help customers specify complex orders','Tools','The configurator guides Elektro Isola customers through each requirement.','elektro'],
-  ['Scankab','I redesigned project ordering for customers managing orders of different sizes','Platforms','Scankab customers can track all their orders in one dashboard.','scankab'],
-  ['MasterQMS','I redesigned a dashboard for quality teams who needed to see the cost of complaints','Platforms','MasterQMS brings complaints, nonconformities and costs into one view.'],
-  ['Egeskov','I designed a mobile checkout for visitors buying tickets for a specific date','Web','Egeskov visitors choose their visit date before selecting tickets.','egeskov'],
+  ['Continia PartnerZone','I redesigned Continia’s partner portal and daily active users grew by 230%','Platforms','Daily active users grew from 200 to 660 (+230%). Onboarding completion rose 22%.','continia'],
+  ['Continia Price Calculator','I designed a calculator so partners could compare licence costs before buying','Tools','The tool shows how licence choices affect the total price.'],
+  ['Elektro Isola','I designed a pipe configurator that guides customers through each specification','Tools','The configurator guides Elektro Isola customers through each requirement.','elektro'],
+  ['Scankab','I redesigned project ordering so customers could track every order in one dashboard','Platforms','Scankab customers can track all their orders in one dashboard.','scankab'],
+  ['MasterQMS','I redesigned the dashboard so quality teams could see what complaints cost','Platforms','MasterQMS brings complaints, nonconformities and costs into one view.'],
+  ['Egeskov','I designed a mobile checkout that lets visitors choose a date before picking tickets','Web','Egeskov visitors choose their visit date before selecting tickets.','egeskov'],
 ];
 const num = n=>String(n).padStart(2,'0');
 function preview(name,cover,asset,fallback){
@@ -118,7 +118,7 @@ ${projects.map(([name,title,category,outcome,cover,asset],i)=>`
 ${preview(name,cover,asset,num(i+1)+" / "+count)}
 ${links[name]?'<span class="case-cue" aria-hidden="true">View case ↗</span>':'<span class="case-cue" aria-hidden="true">Coming soon</span>'}
 </div>
-<h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title}</a>` : `<button type="button" class="read-case pending">${title}<span class="sr"> — Coming soon</span></button>`}</h3><p class="meta">${outcome}</p>
+<h3 id="project-${i+1}">${links[name] ? `<a class="read-case" href="./${links[name]}.html">${title}</a>` : `<button type="button" class="read-case pending">${title}<span class="sr"> — Coming soon</span></button>`}</h3>
 </article>`).join('')}
 </div>
 </main>
