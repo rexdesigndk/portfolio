@@ -46,7 +46,7 @@ export function renderCase(story){
   return {
     title:escape(c.title),description:escape(c.summary),
     sidebar:'<div class="case-summary"><a class="back" href="./"><span aria-hidden="true">←</span> Back to work</a>'+
-      '<p class="project-name">'+escape(story.name)+'</p><h1>'+escape(c.title)+'</h1>'+
+      '<h1>'+escape(c.title)+'</h1>'+
       '<p class="case-intro">'+escape(c.summary)+'</p>'+
       (results?'<h2>Results</h2><div class="case-results">'+results+'</div>':'')+'</div>',
     html:'<article class="case" aria-label="'+escape(story.name)+'">'+

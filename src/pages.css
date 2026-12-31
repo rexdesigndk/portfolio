@@ -93,9 +93,10 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .case-summary .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#ccc;font-size:14px;text-decoration:none;margin-bottom:18px}
 .case-summary .back:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
 .case-summary p{margin:0;color:#bdbdbd;font-size:clamp(14px,1.08vw,17px);line-height:1.5;white-space:pre-line}
-.case-summary .project-name{font-size:13px;margin-bottom:8px}
+.case-summary .case-intro{font-size:14px}
+.case-summary h2,.case-facts dt{text-transform:uppercase;letter-spacing:.065em;font-weight:600;font-size:12px}
 .case-summary h1{color:var(--headline);font:600 clamp(20px,1.55vw,26px)/1.14 var(--heading);letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
-.case-summary h2{margin:28px 0 10px;font-size:14px}
+.case-summary h2{margin:28px 0 10px}
 .case-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:16px}
 .case-results .stat{border-top:1px solid var(--grey-700);padding-top:12px}
 .case-results strong{font-size:clamp(26px,2.1vw,36px);color:var(--headline)}
@@ -113,7 +114,7 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .case > :is(.gallery,.pair,figure):has(+ :is(.gallery,.pair,figure)){margin-bottom:calc(var(--media-space) - var(--section-space))}
 .case .case-facts{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
 .case-facts div,.comparison section,.case .highlight{border-top:1px solid #383838;padding-top:16px}
-.case-facts dt{color:#aaa;font-size:13px}
+.case-facts dt{color:#aaa}
 .case-facts dd{margin:6px 0 0;font-size:16px}
 .case :is(.chapter h2,blockquote){font:500 clamp(20px,1.7vw,26px)/1.2 var(--heading);letter-spacing:-.03em;max-width:34ch;margin:0}
 .case :is(.chapter,.comparison) p{margin-top:12px}
