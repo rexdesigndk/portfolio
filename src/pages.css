@@ -151,7 +151,7 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
  font:700 32px/1.16 var(--heading);letter-spacing:-.035em;text-wrap:pretty
 }
 aside>h1,.story h2.about-title,.story.bio h3{
- font:600 26px/1.22 var(--heading);letter-spacing:-.03em;text-wrap:pretty
+ font:500 26px/1.22 var(--heading);letter-spacing:-.03em;text-wrap:pretty
 }
 .story.bio .lead{font-size:16px;font-weight:600;line-height:1.5}
 aside>h1 strong,.story.bio .lead strong{font-weight:inherit}
