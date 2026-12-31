@@ -58,20 +58,24 @@ SOFTWARE.
 <body id="top">
 <a class="skip" href="#content">Skip to main content</a>
 <aside aria-label="Jesper Rex">
-<a class="brand" style="width:clamp(116px,calc(100vw - 200px),131px);height:44px" href="#top" aria-label="Jesper Rex"><svg aria-hidden="true" width="131" height="44" viewBox="0 0 202 68" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" style="max-width:100%;height:44px">
-<g transform="rotate(-5 101 34)">
-<path d="M12 24C5 17 58 2 65 10C69 15 43 23 37 21C33 19 47 7 47 11C47 17 25 61 10 54C-5 47 39 38 51 31C61 24 51 21 45 32C39 44 54 38 67 25C72 20 64 21 65 29C66 36 66 40 56 39C57 36 67 36 78 25L59 58C65 44 81 20 86 26C90 32 75 42 74 37C79 40 91 33 97 28C103 21 93 23 89 33C85 44 101 35 108 25L102 37Q112 22 116 25L115 28L122 24"/>
-<path d="M125 41Q138 18 143 14"/><path d="M122 22C115 19 150 3 163 11C174 20 134 32 133 31C141 28 148 45 173 49C181 50 190 49 196 47" />
-<path d="M149 35C156 34 167 23 161 24C154 24 145 41 157 38Q166 36 172 28"/><path d="M170 25C177 26 175 46 196 30"/><path d="M186 23Q178 27 166 40"/>
+<a class="brand" style="width:clamp(116px,calc(100vw - 200px),131px);height:44px" href="#top" aria-label="Jesper Rex"><svg aria-hidden="true" width="131" height="44" viewBox="0 0 202 68" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" style="max-width:100%;height:44px">
+<g transform="rotate(-3 101 34)">
+<path d="M34 16 Q44 9 43 12 C32 27 4 58 5 62 Q6 64 16 59 L50 40"/>
+<path d="M34 38 Q48 28 45 26 C42 24 31 44 38 41 L53 29 Q59 23 58 27 C54 27 47 34 52 35 C71 36 56 44 45 47 Q40 48 46 43 L65 30"/>
+<path d="M68 22 C62 34 53 62 54 61 C57 52 68 23 75 28 Q78 32 64 41 C59 44 65 39 71 38 Q88 30 84 26 C80 25 72 44 80 39 L94 25 L87 40 Q97 23 103 29"/>
+<path d="M125 6 Q121 23 118 31 L109 62"/>
+<path d="M105 32 Q124 21 151 9 Q160 5 155 12 Q148 21 104 35 Q132 44 151 50 Q157 52 159 48"/>
+<path d="M137 37 C146 32 154 21 149 24 C144 26 132 48 146 38 L158 25 Q159 34 163 39 C169 45 172 32 177 24 Q185 10 198 21"/>
+<path d="M172 24 L151 44"/>
 </g></svg></a><script>
 (()=>{
   const mark=document.currentScript.previousElementSibling;
-  const key='rex.portfolio.signature.v1';
+  const key='rex.portfolio.signature.v2';
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   if(motion.matches || !Element.prototype.animate)return;
   try{if(sessionStorage.getItem(key))return}catch{return}
   const strokes=mark.querySelectorAll('path');
-  const timing=[[80,1050],[1180,95],[1310,340],[1690,160],[1870,100],[2010,95]];
+  const timing=[[60,320],[390,300],[690,365],[1110,140],[1270,350],[1640,275],[1940,90]];
   if(strokes.length!==timing.length)return;
   const animations=[];
   function finish(){animations.forEach(a=>a.cancel())}
