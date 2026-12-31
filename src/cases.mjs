@@ -45,7 +45,7 @@ export function renderCase(story){
   const results=c.body.filter(b=>b.component==='results').map(blocks.results).join('');
   return {
     title:escape(c.title),description:escape(c.summary),
-    sidebar:'<div class="case-summary"><a class="back" href="./"><span aria-hidden="true">←</span> Back to work</a>'+
+    sidebar:'<div class="case-summary"><a class="back" href="./"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 1024 1024" fill="currentColor"><g transform="rotate(-135 512 512) translate(154 154) scale(.7)"><path transform="translate(0 938.667) scale(1 -1)" d="M51.008-85.333l-51.008 51.008 962.406 962.406 51.008-51.008zM1024 240.923h-72.18v625.564h-625.564v72.18h697.744z"/></g></svg> Back to work</a>'+
       '<h1>'+escape(c.title)+'</h1>'+
       '<p class="case-intro">'+escape(c.summary)+'</p>'+
       (results?'<h2>Results</h2><div class="case-results">'+results+'</div>':'')+'</div>',

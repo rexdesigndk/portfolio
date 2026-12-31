@@ -92,9 +92,9 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 @media(max-width:699px){.travel>div{grid-template-columns:1fr}.profile{max-width:none}.profile h2{margin-top:14px;padding-top:8px}}
 @media(min-width:700px) and (max-width:1050px),(max-height:900px){body:has(.panel:not([hidden],[inert]) .bio) aside{position:static}}
 
-.case-sidebar .brand{margin-bottom:8px}
+.case-sidebar .brand{margin-bottom:32px}
 .case-summary{margin-bottom:20px;max-width:48ch;font-size:16px}
-.case-summary .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#ccc;font-size:14px;text-decoration:none;margin-bottom:18px}
+.case-summary .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#ccc;font-size:14px;text-decoration:none;margin-bottom:4px}
 .case-summary .back:is(:hover,:focus-visible){color:white;text-decoration:underline;text-underline-offset:4px}
 .case-summary p{margin:0;color:#bdbdbd;font-size:clamp(14px,1.08vw,17px);line-height:1.5;white-space:pre-line}
 .case-summary .case-intro{font-size:14px}
@@ -106,7 +106,7 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .case-results strong{font-size:clamp(26px,2.1vw,36px);color:var(--headline)}
 .case-results p{font-size:14px;line-height:1.4}
 @media(min-width:700px) and (max-width:1100px){.case-sidebar{position:static}}
-@media(max-width:699px){.case-summary .back{margin-bottom:8px}.case-summary h2{margin-top:20px}.case-summary{max-width:none}}
+@media(max-width:699px){.case-sidebar .brand{margin-bottom:24px}.case-summary h2{margin-top:20px}.case-summary{max-width:none}}
 
 .case :is(.gallery,.comparison,.case-facts,.case-list){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,24px);margin:0;align-items:start}
 .case .gallery,.case .pair{gap:var(--media-space)}
