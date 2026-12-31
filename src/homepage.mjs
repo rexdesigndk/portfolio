@@ -103,7 +103,7 @@ SOFTWARE.
 <main id="work">
 <header><nav class="links" aria-label="Portfolio">
 <a href="./">Work</a><a href="./about.html">About me</a></nav><div class="contact">
-<button type="button" class="connect" aria-expanded="false" aria-controls="contact-options">Connect with me</button>
+<button type="button" class="connect" aria-expanded="false" aria-controls="contact-options">${mail.slice(7)}</button>
 <div id="contact-options" hidden>
 <a href="${mail}">Open email app</a>
 <button type="button" class="copy-email">Copy email</button>
