@@ -161,3 +161,5 @@ aside>h1 strong{font-weight:inherit}
 }
 
 @media(max-width:699px){.case-summary h1{font-size:24px}}
+
+@media(max-width:699px){header .links{padding-top:var(--space-16)}}
