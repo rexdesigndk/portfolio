@@ -54,7 +54,11 @@ main,.panel,.choice{min-width:0;overflow-wrap:anywhere}
 @media(max-width:699px){.connect{max-width:calc(100% - 165px);overflow-wrap:anywhere}}
 @media(forced-colors:active){:focus-visible{outline:3px solid Highlight}}
 
-.local-time{display:flex;align-items:center;gap:12px;flex-basis:100%;padding:12px 0;line-height:1.45;color:#ccc;font-variant-numeric:tabular-nums}
+.local-time{position:relative;display:flex;align-items:center;gap:8px;flex-basis:100%;padding:12px 0;line-height:1.45;color:#ccc;font-variant-numeric:tabular-nums}
+.clock-toy{color:white;display:block;width:48px;height:48px;flex:none;margin:0;padding:0;background:none;border:0;border-radius:8px;cursor:pointer}
+.clock-toy::after{content:'';position:absolute;inset:0 auto 0 0;width:min(100%,176px)}
+.clock-toy svg{display:block;width:100%;height:100%;fill:none;overflow:visible;transform-origin:center}
+.clock-toy:hover{color:#fff3cb}
 .local-time time{display:block;color:white;font-weight:600}
 .local-time i{width:42px;height:42px;border:2px solid white;border-radius:50%;position:relative}
 .local-time i::before,.local-time i::after{content:'';position:absolute;bottom:50%;left:calc(50% - 1px);width:2px;height:15px;background:white;border-radius:2px;transform-origin:bottom;transform:rotate(var(--minute))}
