@@ -138,6 +138,10 @@ for(const width of [320,1440]){
  await page.locator('.about-title').waitFor({timeout:4000})
  check(await page.locator('.about-title').evaluate(b=>b===document.activeElement),'About focus')
  check(await page.locator('.profile').isVisible(),'About profile')
+ const portrait=await page.locator('.identity img').boundingBox()
+ const sidebar=await page.locator('aside').boundingBox()
+ assert.ok(Math.abs(portrait.width-sidebar.width)<1)
+ assert.ok(Math.abs(portrait.height-portrait.width)<1)
  check(await page.locator('.profile img,.personal img').evaluateAll(async images=>{
    await Promise.all(images.map(img=>{img.loading='eager';return img.decode()}))
    return images.length===7 && images.every(img=>img.naturalWidth>0)
