@@ -20,7 +20,7 @@
  scale.onclick=()=>zoom(!stage.classList.contains('actual'))
  photo.onclick=scale.onclick
  dialog.querySelector('.dismiss').onclick=()=>dialog.close()
- dialog.onclick=e=>{if(e.target===stage||e.target===dialog)dialog.close()}
+ dialog.onclick=e=>{if(!e.target.closest('button,img'))dialog.close()}
  dialog.onclose=()=>{
    photo.removeAttribute('src')
    origin?.focus({preventScroll:true})
