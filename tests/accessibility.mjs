@@ -70,6 +70,23 @@ for(const width of [320,1440]){
    check(await focus()==='skip','first tab '+path)
    await key('Enter')
    check(await focus()==='content','skip target '+path)
+   if(path!=='privacy.html'){
+     const expand=page.locator('.expand:visible').first()
+     const viewer=page.locator('dialog.viewer')
+     const beforeOpen=page.url()
+     assert.equal(await page.locator('.expand:visible').count(),await page.locator('img:visible').count())
+     await expand.click({timeout:5000})
+     assert.equal(page.url(),beforeOpen)
+     assert.ok(await viewer.isVisible())
+     const picture=viewer.locator('img')
+     await picture.evaluate(img=>img.decode())
+     assert.ok((await picture.boundingBox()).width<=width)
+     await viewer.locator('.scale').click()
+     assert.ok(await picture.evaluate(img=>img.clientWidth===img.naturalWidth&&img.clientHeight===img.naturalHeight))
+     await key('Escape')
+     await viewer.waitFor({state:'hidden',timeout:2000})
+     assert.ok(await expand.evaluate(b=>document.activeElement===b))
+   }
    await page.addStyleTag({content:'* {line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}'})
    check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' text spacing')
  }
