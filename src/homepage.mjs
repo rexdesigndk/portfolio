@@ -11,10 +11,10 @@ function preview(name,cover,asset,fallback){
  const mp4=asset && /\.mp4($|\?)/i.test(asset)
  const animated=['Continia PartnerZone','Scankab','Continia Price Calculator'].includes(name)
  const video=animated && (mp4?asset:['continia','scankab'].includes(cover)?'./covers/'+cover+'.mp4':'')
- const still=(asset&&!mp4?asset:'') || (cover==='egeskov'?'./covers/egeskov-mobile.webp':cover==='elektro'?'./covers/elektro-configurator.webp':cover?'./covers/'+cover+'.webp':'')
+ const still=(asset&&!mp4?asset:'') || (cover==='egeskov'?'./covers/egeskov-mobile.webp':cover==='elektro'?'./covers/elektro-pipe.webp':cover?'./covers/'+cover+'.webp':'')
  if(video)return '<video muted loop playsinline preload="metadata" '+(still?'poster="'+still+'" ':'')+'src="'+video+'" width="960" height="644" aria-hidden="true"></video>'+
  '<button class="preview" type="button" aria-label="Play '+name+' preview" data-name="'+name+'"><span aria-hidden="true"></span></button>'
- const alt=cover==='egeskov'?'Egeskov mobile homepage, ticket selection and order summary':cover==='elektro'?'Elektro Isola pipe configurator showing material, inner and outer diameters, length and quantity':name
+ const alt=cover==='egeskov'?'Egeskov mobile homepage, ticket selection and order summary':cover==='elektro'?'Elektro Isola pipe configurator showing material, inner diameter and pipe length options':name
  return still?'<img src="'+still+'" alt="'+alt+'" loading="lazy">':'<div class="frame" aria-hidden="true">'+fallback+'</div>'
 }
 export function homepage(standalone=false,css,js,links={}){
