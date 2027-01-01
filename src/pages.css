@@ -195,8 +195,8 @@ aside>.work-intro{color:#aaa}
 html:has(.viewer[open]){overflow:hidden}
 .viewer{position:fixed;inset:0;width:min(90vw,1600px);height:88dvh;max-height:none;max-width:none;padding:0;margin:auto;border:0;background:transparent;color:white;overflow:hidden;cursor:zoom-out}
 .viewer[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.viewer::backdrop{background:rgba(9,10,14,.58);-webkit-backdrop-filter:blur(10px) saturate(.85);backdrop-filter:blur(10px) saturate(.85)}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.viewer::backdrop{background:#090a0eeb;backdrop-filter:none}}
+.viewer::backdrop{background:rgba(9,10,14,.32);-webkit-backdrop-filter:blur(5px) saturate(1.05);backdrop-filter:blur(5px) saturate(1.05)}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.viewer::backdrop{background:#090a0eeb;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-reduced-motion:no-preference){.viewer[open]{animation:viewer-in .18s ease-out}}
 @keyframes viewer-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .viewer-tools{grid-row:2;display:flex;justify-content:center;gap:8px;padding:16px 0 6px}
