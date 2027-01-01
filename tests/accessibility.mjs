@@ -71,10 +71,10 @@ for(const width of [320,1440]){
    await key('Enter')
    check(await focus()==='content','skip target '+path)
    if(path!=='privacy.html'){
-     const expand=page.locator('.expand:visible').first()
+     const expand=page.locator(path==='about.html'?'.personal .expand':'.expand:visible').first()
      const viewer=page.locator('dialog.viewer')
      const beforeOpen=page.url()
-     assert.equal(await page.locator('.expand:visible').count(),await page.locator('img:visible').count())
+     assert.equal(await page.locator('.expand').count(),await page.locator('img:not(.viewer img)').count())
      await expand.click({timeout:5000})
      assert.equal(page.url(),beforeOpen)
      assert.ok(await viewer.isVisible())
@@ -153,6 +153,7 @@ for(const width of [320,1440]){
    check(await pending.evaluate(el=>el.classList.contains('notified')),'Pending card feedback')
  }
  const play=page.locator('button.preview').first()
+ await page.locator('.case-media video').first().evaluate(v=>v.scrollIntoView({block:'center',behavior:'instant'}))
  await play.focus()
  await key('Space')
  await page.waitForFunction(()=>!document.querySelector('.case-media video').paused,null,{timeout:5000})
