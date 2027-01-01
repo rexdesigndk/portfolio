@@ -1,6 +1,6 @@
 export const projects = [
   ['Continia PartnerZone','I redesigned Continia’s partner portal and daily active users grew by 230%','Platforms','Daily active users grew from 200 to 660 (+230%). Onboarding completion rose 22%.','continia'],
-  ['Continia Price Calculator','I designed a calculator so partners could compare licence costs before buying','Tools','The tool shows how licence choices affect the total price.'],
+  ['Continia Price Calculator','I designed a calculator so partners could compare licence costs before buying','Tools','The tool shows how licence choices affect the total price.','price-calculator'],
   ['Elektro Isola','I designed a pipe configurator that guides customers through each specification','Tools','The configurator guides Elektro Isola customers through each requirement.','elektro'],
   ['Scankab','I redesigned project ordering so customers could track every order in one dashboard','Platforms','Scankab customers can track all their orders in one dashboard.','scankab'],
   ['MasterQMS','I redesigned the dashboard so quality teams could see what complaints cost','Platforms','MasterQMS brings complaints, nonconformities and costs into one view.'],
@@ -14,7 +14,7 @@ function preview(name,cover,asset,fallback){
  const still=(asset&&!mp4?asset:'') || (cover==='egeskov'?'./covers/egeskov-mobile.webp':cover==='elektro'?'./covers/elektro-pipe.webp':cover?'./covers/'+cover+'.webp':'')
  if(video)return '<video muted loop playsinline preload="metadata" '+(still?'poster="'+still+'" ':'')+'src="'+video+'" width="960" height="644" aria-hidden="true"></video>'+
  '<button class="preview" type="button" aria-label="Play '+name+' preview" data-name="'+name+'"><span aria-hidden="true"></span></button>'
- const alt=cover==='egeskov'?'Egeskov mobile homepage, ticket selection and order summary':cover==='elektro'?'Elektro Isola pipe configurator showing material, inner diameter and pipe length options':name
+ const alt=cover==='price-calculator'?'Continia Price Calculator on a tablet showing monthly document volume, optional features and the total monthly price':cover==='egeskov'?'Egeskov mobile homepage, ticket selection and order summary':cover==='elektro'?'Elektro Isola pipe configurator showing material, inner diameter and pipe length options':name
  return still?'<img src="'+still+'" alt="'+alt+'" loading="lazy">':'<div class="frame" aria-hidden="true">'+fallback+'</div>'
 }
 export function homepage(standalone=false,css,js,links={}){

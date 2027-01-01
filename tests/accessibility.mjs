@@ -71,7 +71,7 @@ for(const width of [320,1440]){
    await key('Enter')
    check(await focus()==='content','skip target '+path)
    if(path!=='privacy.html'){
-     const expand=page.locator(path==='about.html'?'.personal .expand':'.expand:visible').first()
+     const expand=page.locator(!path?'.case-media:has(img[src$="price-calculator.webp"]) .expand':path==='about.html'?'.personal .expand':'.expand:visible').first()
      const viewer=page.locator('dialog.viewer')
      const beforeOpen=page.url()
      assert.equal(await page.locator('.expand').count(),await page.locator('img:not(.viewer img)').count())
