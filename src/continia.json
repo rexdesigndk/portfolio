@@ -92,12 +92,6 @@
         "alt": "Redesigned PartnerZone dashboard, demo environments, downloads, marketing materials and service partner directory."
       },
       {
-        "component": "media",
-        "asset": "./covers/continia.mp4",
-        "alt": "Continia design and portal walkthrough",
-        "caption": "A look at the visual identity and portal screens."
-      },
-      {
         "component": "case_metric",
         "value": "50%",
         "label": "Fewer steps on several key pages, reducing the number of clicks needed to finish common tasks."
