@@ -26,6 +26,13 @@ for(const width of [320,1440]){
  for(const path of ['','about.html','privacy.html','cases/continia-partnerzone/']){
    await go(path)
    await scan(path||'work')
+   const copyright=page.locator('.copyright:visible')
+   assert.equal(await copyright.innerText(),'© 2026 Jesper Rex Rørkær')
+   assert.equal(await copyright.evaluate(el=>getComputedStyle(el).fontSize),'12px')
+   if(path==='about.html'){
+     assert.equal(await page.locator('.profile dt span').count(),4)
+     assert.ok(await page.locator('.profile h2').evaluateAll(nodes=>nodes.length===3&&nodes.every(el=>getComputedStyle(el).textTransform==='uppercase'&&getComputedStyle(el).fontSize==='12px')))
+   }
    assert.equal(await page.locator('.work-intro').isVisible(),path==='')
    if(!path)assert.match(await page.locator('aside>h1.work-intro').innerText(),/Senior Product Designer.*8\s+years.*complex B2B products.*200 to 660 daily active users \(\+230%\)/)
    check(await page.locator('img,video,.case-media,.frame,.media-slot').evaluateAll(nodes=>

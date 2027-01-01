@@ -40,7 +40,7 @@ const banner=`<section class="choice" hidden aria-labelledby="cookie-title">
 for(const page of ['index','about','privacy',...cases.keys()]){
 const home=page==='index';
 let html=base.replace('href="#top"','href="./"').replace('</aside>',`
-<div class="legal"><span class="local-time"><i aria-hidden="true"></i><span><time></time>Odense, Denmark</span></span><a href="./privacy.html">Privacy policy</a><button class="settings">Cookie settings</button></div></aside>`);
+<div class="legal"><span class="local-time"><i aria-hidden="true"></i><span><time></time>Odense, Denmark</span></span><a href="./privacy.html">Privacy policy</a><button class="settings">Cookie settings</button><small class="copyright">© 2026 Jesper Rex Rørkær</small></div></aside>`);
 if(cases.has(page)){
  const c=cases.get(page);
  html=html.replace(/<title>.*?<\/title>/,()=>'<title>'+c.title+' | Jesper Rex</title>')
