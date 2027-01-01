@@ -129,7 +129,9 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .case-facts dt{color:#aaa}
 .case-facts dd{margin:6px 0 0;font-size:16px}
 .case :is(.chapter h2,blockquote){font:500 clamp(20px,1.7vw,26px)/1.2 var(--heading);letter-spacing:-.03em;max-width:34ch;margin:0}
-.case :is(.chapter,.comparison) p{margin-top:12px}
+.case .chapter p{margin-top:12px}
+.case .comparison p{margin-top:24px}
+.case > figure + .comparison{margin-top:calc(clamp(24px,3vw,40px) - var(--section-space))}
 .case-list :is(ol,ul){margin:0;padding-left:1.5em;color:#ccc;font-size:18px;line-height:1.6}
 .case-list li+li{margin-top:16px}
 .case-list li::marker{color:white;font-weight:600}
