@@ -75,9 +75,9 @@ body:has(.panel:not([hidden],[inert]) .bio) .profile{display:block}
 .identity{display:flex;align-items:center;gap:16px}
 
 .profile h1{font-size:18px;color:white;font-weight:600;margin:0}
-.profile h2{margin:22px 0 6px;font-size:14px;border-top:1px solid #303030;padding-top:14px}
+.profile h2{margin:22px 0 16px;font-size:14px;border-top:1px solid #303030;padding-top:14px}
 .profile p,.profile dl{margin:0;color:inherit}
-.profile dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 8px;margin-top:12px}
+.profile dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 8px}
 .profile dt{color:#fafafa;font-weight:500}
 .profile dt span{display:block;color:#bbb;font-size:13px;font-weight:400;margin-top:2px}
 .profile dd{font-size:12px;text-align:right}
